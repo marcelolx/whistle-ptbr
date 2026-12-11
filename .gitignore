@@ -1,0 +1,17 @@
+﻿# Local datasets, checkpoints, exported binaries, and virtualenvs
+data/
+runs/
+exports/
+checkpoints/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pt
+*.safetensors
+*.cact
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

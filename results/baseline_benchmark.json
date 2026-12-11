@@ -1,0 +1,694 @@
+{
+  "metrics": [
+    {
+      "model": "whistle-base",
+      "dataset": "FLEURS-pt_br-test",
+      "language_arg": "es",
+      "n_clips": 150,
+      "audio_sec": 1954.3,
+      "wer_pct": 97.63,
+      "cer_pct": 47.28,
+      "rtf": 0.1817,
+      "p50_ms": 2312.5,
+      "size_mb": 16.9
+    },
+    {
+      "model": "whistle-base",
+      "dataset": "FLEURS-pt_br-test",
+      "language_arg": "auto",
+      "n_clips": 150,
+      "audio_sec": 1954.3,
+      "wer_pct": 107.66,
+      "cer_pct": 53.31,
+      "rtf": 0.1895,
+      "p50_ms": 2383.4,
+      "size_mb": 16.9
+    },
+    {
+      "model": "faster-whisper-tiny-int8",
+      "dataset": "FLEURS-pt_br-test",
+      "language_arg": "pt",
+      "n_clips": 150,
+      "audio_sec": 1954.3,
+      "wer_pct": 25.21,
+      "cer_pct": 10.27,
+      "rtf": 0.033,
+      "p50_ms": 422.6,
+      "size_mb": 72.04
+    },
+    {
+      "model": "faster-whisper-base-int8",
+      "dataset": "FLEURS-pt_br-test",
+      "language_arg": "pt",
+      "n_clips": 150,
+      "audio_sec": 1954.3,
+      "wer_pct": 16.65,
+      "cer_pct": 7.48,
+      "rtf": 0.0647,
+      "p50_ms": 773.3,
+      "size_mb": 138.49
+    },
+    {
+      "model": "whistle-base",
+      "dataset": "CommonVoice17-pt-test",
+      "language_arg": "es",
+      "n_clips": 150,
+      "audio_sec": 680.2,
+      "wer_pct": 92.73,
+      "cer_pct": 41.3,
+      "rtf": 0.1152,
+      "p50_ms": 290.5,
+      "size_mb": 16.9
+    },
+    {
+      "model": "whistle-base",
+      "dataset": "CommonVoice17-pt-test",
+      "language_arg": "auto",
+      "n_clips": 150,
+      "audio_sec": 680.2,
+      "wer_pct": 105.03,
+      "cer_pct": 51.3,
+      "rtf": 0.1172,
+      "p50_ms": 287.7,
+      "size_mb": 16.9
+    },
+    {
+      "model": "faster-whisper-tiny-int8",
+      "dataset": "CommonVoice17-pt-test",
+      "language_arg": "pt",
+      "n_clips": 150,
+      "audio_sec": 680.2,
+      "wer_pct": 40.86,
+      "cer_pct": 16.3,
+      "rtf": 0.1117,
+      "p50_ms": 367.8,
+      "size_mb": 72.04
+    },
+    {
+      "model": "faster-whisper-base-int8",
+      "dataset": "CommonVoice17-pt-test",
+      "language_arg": "pt",
+      "n_clips": 150,
+      "audio_sec": 680.2,
+      "wer_pct": 30.37,
+      "cer_pct": 12.46,
+      "rtf": 0.194,
+      "p50_ms": 674.8,
+      "size_mb": 138.49
+    }
+  ],
+  "samples": {
+    "whistle-base (es) | FLEURS-pt_br-test": [
+      {
+        "ref": "Segundo informações, ele estava na casa dos 20 anos. Em uma declaração, Bieber disse que, \"embora eu não estivesse presente nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima\".",
+        "hyp": "Segunda información es, y listaba la casa de los vinceranos. En una declaración, Bibi Hegisiki, Inboreo Nauci versi presenci, Nangireta Minching Vovid, Neshe Trajo, Misidenci, mios pensamientos y orasones están con la familia de Vichma.",
+        "ref_norm": "segundo informações ele estava na casa dos 20 anos em uma declaração bieber disse que embora eu não estivesse presente nem diretamente envolvido neste trágico incidente meus pensamentos e orações estão com a família da vítima ",
+        "hyp_norm": "segunda información es y listaba la casa de los vinceranos en una declaración bibi hegisiki inboreo nauci versi presenci nangireta minching vovid neshe trajo misidenci mios pensamientos y orasones están con la familia de vichma "
+      },
+      {
+        "ref": "Construída pelos egípcios no século 3 A.C., a Grande Pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos.",
+        "hyp": "Muy buenos días a los Egipcios, muy buenos días a los Egipcios, a los Egipcios, a los Egipcios, a las Egipcias, a los Egipcios",
+        "ref_norm": "construída pelos egípcios no século 3 a c a grande pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos ",
+        "hyp_norm": "muy buenos días a los egipcios muy buenos días a los egipcios a los egipcios a los egipcios a las egipcias a los egipcios"
+      },
+      {
+        "ref": "Giancarlo Fisichella perdeu o controle do carro e acabou a corrida logo após a largada.",
+        "hyp": "Chimkar Fesikela perdió control en un café a cabo a cui Damoga pasa la algada.",
+        "ref_norm": "giancarlo fisichella perdeu o controle do carro e acabou a corrida logo após a largada ",
+        "hyp_norm": "chimkar fesikela perdió control en un café a cabo a cui damoga pasa la algada "
+      },
+      {
+        "ref": "O romantismo tinha um grande elemento de determinismo cultural, extraído de escritores como Goethe, Fichte e Schlegel.",
+        "hyp": "Ojo Machios Muchísimo gran elemento de terminar es más fotógrafo. Está ahí lo descritor y es como, ¿cómo? ¿Cómo? ¿Cómo? ¿Está ahí? ¿Está ahí?",
+        "ref_norm": "o romantismo tinha um grande elemento de determinismo cultural extraído de escritores como goethe fichte e schlegel ",
+        "hyp_norm": "ojo machios muchísimo gran elemento de terminar es más fotógrafo está ahí lo descritor y es como cómo cómo cómo está ahí está ahí "
+      },
+      {
+        "ref": "O scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um novo computador ou começar um novo projeto.",
+        "hyp": "¿Qué fueron? ¿Qué fueron? ¿Qué fueron? ¿Qué fueron? ¿Qué fueron? ¿Qué fueron?",
+        "ref_norm": "o scaffolding não é um método de aprendizado mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado como usar um novo computador ou começar um novo projeto ",
+        "hyp_norm": " qué fueron qué fueron qué fueron qué fueron qué fueron qué fueron "
+      },
+      {
+        "ref": "A parte central da meditação tibetana é o Deity Yoga. Através da visualização de várias divindades, os canais de energia são limpos, os chacras são ativados e a consciência da iluminação é criada.",
+        "hyp": "Aparte sin trauda meditación, chipotera, eudaición, atravesa visualización y varias divididas, uscaniza y merecía sólidos, uscándonos en ocho lugares y aconsejos en la denominación clara.",
+        "ref_norm": "a parte central da meditação tibetana é o deity yoga através da visualização de várias divindades os canais de energia são limpos os chacras são ativados e a consciência da iluminação é criada ",
+        "hyp_norm": "aparte sin trauda meditación chipotera eudaición atravesa visualización y varias divididas uscaniza y merecía sólidos uscándonos en ocho lugares y aconsejos en la denominación clara "
+      },
+      {
+        "ref": "Suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados, junto com um conjunto extra no céu da boca, o que mostra que nada que cruzasse seu caminho poderia escapar.",
+        "hyp": "Su aslonga es mangibles, era un cravejal de escomajes y septiembre de incisa fiados, junto con conjunto estre no se o da boca o que mostra que nadie que cruzase o camin podría escapar.",
+        "ref_norm": "suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados junto com um conjunto extra no céu da boca o que mostra que nada que cruzasse seu caminho poderia escapar ",
+        "hyp_norm": "su aslonga es mangibles era un cravejal de escomajes y septiembre de incisa fiados junto con conjunto estre no se o da boca o que mostra que nadie que cruzase o camin podría escapar "
+      },
+      {
+        "ref": "O acidente ocorreu em grande altitude no terreno montanhoso, e acredita-se que tenha sido causado por fogo inimigo.",
+        "hyp": "O al silencio coheo en granja o al cituyo, no te han montañoso, y ha crecido así que tenga sido causado por Fogui Nimigu.",
+        "ref_norm": "o acidente ocorreu em grande altitude no terreno montanhoso e acredita se que tenha sido causado por fogo inimigo ",
+        "hyp_norm": "o al silencio coheo en granja o al cituyo no te han montañoso y ha crecido así que tenga sido causado por fogui nimigu "
+      },
+      {
+        "ref": "Ele também estava envolvido na gravação de cédulas para muitos países, e exemplos recentes de seu trabalho incluíram os retratos do primeiro-ministro nas novas notas de 5 e 100 dólares canadenses.",
+        "hyp": "El intermedio estaba involvido una grabación de sedulas para muy tus países. Y es entonces el sentido de su trabajo incluiramos el trasto primero ministro de las Nuevas n",
+        "ref_norm": "ele também estava envolvido na gravação de cédulas para muitos países e exemplos recentes de seu trabalho incluíram os retratos do primeiro ministro nas novas notas de 5 e 100 dólares canadenses ",
+        "hyp_norm": "el intermedio estaba involvido una grabación de sedulas para muy tus países y es entonces el sentido de su trabajo incluiramos el trasto primero ministro de las nuevas n"
+      },
+      {
+        "ref": "Consequentemente, duas espécies de peixe entraram em extinção, e duas outras passaram a correr risco, como a espécie Gila cypha.",
+        "hyp": "Consecuencia, México, dos espacios y pesos entraron y escenzaron y dos otras pasaron a Cohescu, como espacios Gila Sifa.",
+        "ref_norm": "consequentemente duas espécies de peixe entraram em extinção e duas outras passaram a correr risco como a espécie gila cypha ",
+        "hyp_norm": "consecuencia méxico dos espacios y pesos entraron y escenzaron y dos otras pasaron a cohescu como espacios gila sifa "
+      },
+      {
+        "ref": "Os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal, afirmaram os pesquisadores da universidade.",
+        "hyp": "Husdois compostos heagen un congún otro para formar cristales, y ponin bloqueara fonzález en ao, afirmar un especiesador de esta universidad.",
+        "ref_norm": "os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal afirmaram os pesquisadores da universidade ",
+        "hyp_norm": "husdois compostos heagen un congún otro para formar cristales y ponin bloqueara fonzález en ao afirmar un especiesador de esta universidad "
+      },
+      {
+        "ref": "Alguns cruzeiros mostram Berlim, Alemanha, nos panfletos. Como você pode ver no mapa acima, Berlim não fica perto do mar, e uma visita à cidade não está incluída no preço do cruzeiro.",
+        "hyp": "Algunos cruzados mostraron Berlin, Alemaya, los panfletos, como vos sepas y ver no ma pasima, Berlin no fíjate a perdonar, y una visita a Siddage no está incluida en un preso de cruzados.",
+        "ref_norm": "alguns cruzeiros mostram berlim alemanha nos panfletos como você pode ver no mapa acima berlim não fica perto do mar e uma visita à cidade não está incluída no preço do cruzeiro ",
+        "hyp_norm": "algunos cruzados mostraron berlin alemaya los panfletos como vos sepas y ver no ma pasima berlin no fíjate a perdonar y una visita a siddage no está incluida en un preso de cruzados "
+      }
+    ],
+    "whistle-base (auto) | FLEURS-pt_br-test": [
+      {
+        "ref": "Segundo informações, ele estava na casa dos 20 anos. Em uma declaração, Bieber disse que, \"embora eu não estivesse presente nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima\".",
+        "hyp": "Segunda informazones, Eli stava Nakazdo's vinceranus, Eli Madekla Rasson, Bibi Hegisiki, Inboreo Nauci versi presenci, Nangerataminchin Vovid nese trajo incidenci, Miospensamientos ihorasois estanco a famille da vicima.",
+        "ref_norm": "segundo informações ele estava na casa dos 20 anos em uma declaração bieber disse que embora eu não estivesse presente nem diretamente envolvido neste trágico incidente meus pensamentos e orações estão com a família da vítima ",
+        "hyp_norm": "segunda informazones eli stava nakazdo s vinceranus eli madekla rasson bibi hegisiki inboreo nauci versi presenci nangerataminchin vovid nese trajo incidenci miospensamientos ihorasois estanco a famille da vicima "
+      },
+      {
+        "ref": "Construída pelos egípcios no século 3 A.C., a Grande Pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos.",
+        "hyp": "Sri Daphilo's Egyptians lose sacred treasures, decrease, decrease, and glenship in energy, and what has Munta's glensis, struturas, lapidae, magicos, widespread, of whom harfaro was wartus.",
+        "ref_norm": "construída pelos egípcios no século 3 a c a grande pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos ",
+        "hyp_norm": "sri daphilo s egyptians lose sacred treasures decrease decrease and glenship in energy and what has munta s glensis struturas lapidae magicos widespread of whom harfaro was wartus "
+      },
+      {
+        "ref": "Giancarlo Fisichella perdeu o controle do carro e acabou a corrida logo após a largada.",
+        "hyp": "Sian Carlo Fesichella perde o contro l'educare a cavua curidaloga posta all'argada.",
+        "ref_norm": "giancarlo fisichella perdeu o controle do carro e acabou a corrida logo após a largada ",
+        "hyp_norm": "sian carlo fesichella perde o contro l educare a cavua curidaloga posta all argada "
+      },
+      {
+        "ref": "O romantismo tinha um grande elemento de determinismo cultural, extraído de escritores como Goethe, Fichte e Schlegel.",
+        "hyp": "Ohoma cheers machine granulomate to the feminism of autoral, is tried with discritories from a gorge, fished, iscalageo.",
+        "ref_norm": "o romantismo tinha um grande elemento de determinismo cultural extraído de escritores como goethe fichte e schlegel ",
+        "hyp_norm": "ohoma cheers machine granulomate to the feminism of autoral is tried with discritories from a gorge fished iscalageo "
+      },
+      {
+        "ref": "O scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um novo computador ou começar um novo projeto.",
+        "hyp": "Wyskę Foding. Najał metod, ja pędzieszad. Masił ma żywę, pana lumuskistą pasażoną, pomanowi sperience, ja pędzieszad. Komu zarą kontadą, o komisarzu nowy projekt.",
+        "ref_norm": "o scaffolding não é um método de aprendizado mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado como usar um novo computador ou começar um novo projeto ",
+        "hyp_norm": "wyskę foding najał metod ja pędzieszad masił ma żywę pana lumuskistą pasażoną pomanowi sperience ja pędzieszad komu zarą kontadą o komisarzu nowy projekt "
+      },
+      {
+        "ref": "A parte central da meditação tibetana é o Deity Yoga. Através da visualização de várias divindades, os canais de energia são limpos, os chacras são ativados e a consciência da iluminação é criada.",
+        "hyp": "A parte centrale dell'amministrazione civile e un dei ciò che, attraverso la visualizzazione di varie divinità, uscanisi nel riuscire a somersa, uscire a così, a così, a dare nomine a somme cliane.",
+        "ref_norm": "a parte central da meditação tibetana é o deity yoga através da visualização de várias divindades os canais de energia são limpos os chacras são ativados e a consciência da iluminação é criada ",
+        "hyp_norm": "a parte centrale dell amministrazione civile e un dei ciò che attraverso la visualizzazione di varie divinità uscanisi nel riuscire a somersa uscire a così a così a dare nomine a somme cliane "
+      },
+      {
+        "ref": "Suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados, junto com um conjunto extra no céu da boca, o que mostra que nada que cruzasse seu caminho poderia escapar.",
+        "hyp": "Suo aslondo è smangibles, era un grave già da scomaggi settentri d'incisa fiadus, giunto come un giunto estremo sia da bocca o che mostra che nade chi cruzasse o cammin poderisca par.",
+        "ref_norm": "suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados junto com um conjunto extra no céu da boca o que mostra que nada que cruzasse seu caminho poderia escapar ",
+        "hyp_norm": "suo aslondo è smangibles era un grave già da scomaggi settentri d incisa fiadus giunto come un giunto estremo sia da bocca o che mostra che nade chi cruzasse o cammin poderisca par "
+      },
+      {
+        "ref": "O acidente ocorreu em grande altitude no terreno montanhoso, e acredita-se que tenha sido causado por fogo inimigo.",
+        "hyp": "O accidencia cohio in Greenwich al Cittuo Genote Hen Montagnoso, gli accredita si chiede a Sido Causado per Fogui Nemivo.",
+        "ref_norm": "o acidente ocorreu em grande altitude no terreno montanhoso e acredita se que tenha sido causado por fogo inimigo ",
+        "hyp_norm": "o accidencia cohio in greenwich al cittuo genote hen montagnoso gli accredita si chiede a sido causado per fogui nemivo "
+      },
+      {
+        "ref": "Ele também estava envolvido na gravação de cédulas para muitos países, e exemplos recentes de seu trabalho incluíram os retratos do primeiro-ministro nas novas notas de 5 e 100 dólares canadenses.",
+        "hyp": "Erita ministava in movimento una grava semplice sedulas per ammutos paesi. Ere semplice sedulas sedulas sedulas per ammutos paesi. Ere semplice sedulas sedulas sedulas per ammutos paesi.",
+        "ref_norm": "ele também estava envolvido na gravação de cédulas para muitos países e exemplos recentes de seu trabalho incluíram os retratos do primeiro ministro nas novas notas de 5 e 100 dólares canadenses ",
+        "hyp_norm": "erita ministava in movimento una grava semplice sedulas per ammutos paesi ere semplice sedulas sedulas sedulas per ammutos paesi ere semplice sedulas sedulas sedulas per ammutos paesi "
+      },
+      {
+        "ref": "Consequentemente, duas espécies de peixe entraram em extinção, e duas outras passaram a correr risco, como a espécie Gila cypha.",
+        "hyp": "Conseguenti menti, due si spessi giù pesci, entra da un escenzamento, e due sotto spassarma con Hesku, come espessi Gila Sifa.",
+        "ref_norm": "consequentemente duas espécies de peixe entraram em extinção e duas outras passaram a correr risco como a espécie gila cypha ",
+        "hyp_norm": "conseguenti menti due si spessi giù pesci entra da un escenzamento e due sotto spassarma con hesku come espessi gila sifa "
+      },
+      {
+        "ref": "Os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal, afirmaram os pesquisadores da universidade.",
+        "hyp": "Was Doy's composters hanging on congolto para for macrestiz, Jiponi blocchara foncel henau, A firmaron specisado disdauniversidage?",
+        "ref_norm": "os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal afirmaram os pesquisadores da universidade ",
+        "hyp_norm": "was doy s composters hanging on congolto para for macrestiz jiponi blocchara foncel henau a firmaron specisado disdauniversidage "
+      },
+      {
+        "ref": "Alguns cruzeiros mostram Berlim, Alemanha, nos panfletos. Como você pode ver no mapa acima, Berlim não fica perto do mar, e uma visita à cidade não está incluída no preço do cruzeiro.",
+        "hyp": "August Croseros moist from Berlin, Allemagne, and Spanfletos, combo sepaje verno ma pacima, Berlin nofica perto mar, Iuma visita a sedage namesta incluye de nupress de Croseros.",
+        "ref_norm": "alguns cruzeiros mostram berlim alemanha nos panfletos como você pode ver no mapa acima berlim não fica perto do mar e uma visita à cidade não está incluída no preço do cruzeiro ",
+        "hyp_norm": "august croseros moist from berlin allemagne and spanfletos combo sepaje verno ma pacima berlin nofica perto mar iuma visita a sedage namesta incluye de nupress de croseros "
+      }
+    ],
+    "faster-whisper-tiny | FLEURS-pt_br-test": [
+      {
+        "ref": "Segundo informações, ele estava na casa dos 20 anos. Em uma declaração, Bieber disse que, \"embora eu não estivesse presente nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima\".",
+        "hyp": "Segundo informações, eles estavam na casa dos 20 anos. Em uma declaração Biber disse que, embora eu não tivesse presente, nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima.",
+        "ref_norm": "segundo informações ele estava na casa dos 20 anos em uma declaração bieber disse que embora eu não estivesse presente nem diretamente envolvido neste trágico incidente meus pensamentos e orações estão com a família da vítima ",
+        "hyp_norm": "segundo informações eles estavam na casa dos 20 anos em uma declaração biber disse que embora eu não tivesse presente nem diretamente envolvido neste trágico incidente meus pensamentos e orações estão com a família da vítima "
+      },
+      {
+        "ref": "Construída pelos egípcios no século 3 A.C., a Grande Pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos.",
+        "hyp": "Construida pelos egípios nos séculos três antes de Cristo, a grande pirâmide é uma das muitas grandes estruturas da pirâmide e construídas para fomar faraós mortos.",
+        "ref_norm": "construída pelos egípcios no século 3 a c a grande pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos ",
+        "hyp_norm": "construida pelos egípios nos séculos três antes de cristo a grande pirâmide é uma das muitas grandes estruturas da pirâmide e construídas para fomar faraós mortos "
+      },
+      {
+        "ref": "Giancarlo Fisichella perdeu o controle do carro e acabou a corrida logo após a largada.",
+        "hyp": "Chê um caro físico pela perteu controle do carro e acabou ocorrida a yoga possa largada.",
+        "ref_norm": "giancarlo fisichella perdeu o controle do carro e acabou a corrida logo após a largada ",
+        "hyp_norm": "chê um caro físico pela perteu controle do carro e acabou ocorrida a yoga possa largada "
+      },
+      {
+        "ref": "O romantismo tinha um grande elemento de determinismo cultural, extraído de escritores como Goethe, Fichte e Schlegel.",
+        "hyp": "O romantismo tinha um grande elemento de determinismo cultural, está indo descritores como Gote, Fist, Esquea Lédio.",
+        "ref_norm": "o romantismo tinha um grande elemento de determinismo cultural extraído de escritores como goethe fichte e schlegel ",
+        "hyp_norm": "o romantismo tinha um grande elemento de determinismo cultural está indo descritores como gote fist esquea lédio "
+      },
+      {
+        "ref": "O scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um novo computador ou começar um novo projeto.",
+        "hyp": "O Skeffolding não é um método de aprendizado, mas se uma ajuda para l unos que estão passando por uma nova experiência de aprendizado, como os eram computador ou começaram um novo projeto.",
+        "ref_norm": "o scaffolding não é um método de aprendizado mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado como usar um novo computador ou começar um novo projeto ",
+        "hyp_norm": "o skeffolding não é um método de aprendizado mas se uma ajuda para l unos que estão passando por uma nova experiência de aprendizado como os eram computador ou começaram um novo projeto "
+      },
+      {
+        "ref": "A parte central da meditação tibetana é o Deity Yoga. Através da visualização de várias divindades, os canais de energia são limpos, os chacras são ativados e a consciência da iluminação é criada.",
+        "hyp": "A parte central da meditação de bittora é o Dente Yoga, através da visualização de várias divindades, os canais de inerrogiação limpos, os chacras são ativados e a consciência da iluminação é criada.",
+        "ref_norm": "a parte central da meditação tibetana é o deity yoga através da visualização de várias divindades os canais de energia são limpos os chacras são ativados e a consciência da iluminação é criada ",
+        "hyp_norm": "a parte central da meditação de bittora é o dente yoga através da visualização de várias divindades os canais de inerrogiação limpos os chacras são ativados e a consciência da iluminação é criada "
+      },
+      {
+        "ref": "Suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados, junto com um conjunto extra no céu da boca, o que mostra que nada que cruzasse seu caminho poderia escapar.",
+        "hyp": "Suas longas mandíbulas eram crevejadas com mais de 70 dentes afiados, junto com um junto extra no seu da boca, o que mostra que nada que cruza seu caminho poderia escapar.",
+        "ref_norm": "suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados junto com um conjunto extra no céu da boca o que mostra que nada que cruzasse seu caminho poderia escapar ",
+        "hyp_norm": "suas longas mandíbulas eram crevejadas com mais de 70 dentes afiados junto com um junto extra no seu da boca o que mostra que nada que cruza seu caminho poderia escapar "
+      },
+      {
+        "ref": "O acidente ocorreu em grande altitude no terreno montanhoso, e acredita-se que tenha sido causado por fogo inimigo.",
+        "hyp": "O acidente ocorreu em grande altitude no terreno monta em uso e acredita se que tem sido causado por fogo inimigo.",
+        "ref_norm": "o acidente ocorreu em grande altitude no terreno montanhoso e acredita se que tenha sido causado por fogo inimigo ",
+        "hyp_norm": "o acidente ocorreu em grande altitude no terreno monta em uso e acredita se que tem sido causado por fogo inimigo "
+      },
+      {
+        "ref": "Ele também estava envolvido na gravação de cédulas para muitos países, e exemplos recentes de seu trabalho incluíram os retratos do primeiro-ministro nas novas notas de 5 e 100 dólares canadenses.",
+        "hyp": "Ele também estava envolvido na gravação de cedulas para muitos países. E as entos rececentes do seu trabalho incluirão o setras do primeiro ministro, nas novas doatas de cinco e centórias, cada densis.",
+        "ref_norm": "ele também estava envolvido na gravação de cédulas para muitos países e exemplos recentes de seu trabalho incluíram os retratos do primeiro ministro nas novas notas de 5 e 100 dólares canadenses ",
+        "hyp_norm": "ele também estava envolvido na gravação de cedulas para muitos países e as entos rececentes do seu trabalho incluirão o setras do primeiro ministro nas novas doatas de cinco e centórias cada densis "
+      },
+      {
+        "ref": "Consequentemente, duas espécies de peixe entraram em extinção, e duas outras passaram a correr risco, como a espécie Gila cypha.",
+        "hyp": "Com o seco entemente duas espécies de peixe entraram em extinção e duas outras passaram a correirisco, como espécie de Lacifa.",
+        "ref_norm": "consequentemente duas espécies de peixe entraram em extinção e duas outras passaram a correr risco como a espécie gila cypha ",
+        "hyp_norm": "com o seco entemente duas espécies de peixe entraram em extinção e duas outras passaram a correirisco como espécie de lacifa "
+      },
+      {
+        "ref": "Os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal, afirmaram os pesquisadores da universidade.",
+        "hyp": "Os dois compostos reagem um com outro para a forma cristais, que podem bloquear a função enal, afirmar a uns pesquisadores da Universidade.",
+        "ref_norm": "os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal afirmaram os pesquisadores da universidade ",
+        "hyp_norm": "os dois compostos reagem um com outro para a forma cristais que podem bloquear a função enal afirmar a uns pesquisadores da universidade "
+      },
+      {
+        "ref": "Alguns cruzeiros mostram Berlim, Alemanha, nos panfletos. Como você pode ver no mapa acima, Berlim não fica perto do mar, e uma visita à cidade não está incluída no preço do cruzeiro.",
+        "hyp": "Alguns cruzeiros mostra um berlinha, alemanha, nos pamfletos. Como você pode ver no mapa cima, berlinha não fica perto do mar. E uma visita, a cidade não está incluida no preço do cruzeiro.",
+        "ref_norm": "alguns cruzeiros mostram berlim alemanha nos panfletos como você pode ver no mapa acima berlim não fica perto do mar e uma visita à cidade não está incluída no preço do cruzeiro ",
+        "hyp_norm": "alguns cruzeiros mostra um berlinha alemanha nos pamfletos como você pode ver no mapa cima berlinha não fica perto do mar e uma visita a cidade não está incluida no preço do cruzeiro "
+      }
+    ],
+    "faster-whisper-base | FLEURS-pt_br-test": [
+      {
+        "ref": "Segundo informações, ele estava na casa dos 20 anos. Em uma declaração, Bieber disse que, \"embora eu não estivesse presente nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima\".",
+        "hyp": "Segundo informações, ele estava na casa dos vinte anos. Em uma declaração, Biber disse que, embora eu não tivesse presente, nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima.",
+        "ref_norm": "segundo informações ele estava na casa dos 20 anos em uma declaração bieber disse que embora eu não estivesse presente nem diretamente envolvido neste trágico incidente meus pensamentos e orações estão com a família da vítima ",
+        "hyp_norm": "segundo informações ele estava na casa dos vinte anos em uma declaração biber disse que embora eu não tivesse presente nem diretamente envolvido neste trágico incidente meus pensamentos e orações estão com a família da vítima "
+      },
+      {
+        "ref": "Construída pelos egípcios no século 3 A.C., a Grande Pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos.",
+        "hyp": "Construída pelos egípcios no século 3 antes de Cristo, a grande pirâmide é uma das muitas grandes estruturas da pirâmide construídas para fomrar fara-os mortos.",
+        "ref_norm": "construída pelos egípcios no século 3 a c a grande pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos ",
+        "hyp_norm": "construída pelos egípcios no século 3 antes de cristo a grande pirâmide é uma das muitas grandes estruturas da pirâmide construídas para fomrar fara os mortos "
+      },
+      {
+        "ref": "Giancarlo Fisichella perdeu o controle do carro e acabou a corrida logo após a largada.",
+        "hyp": "Shencarra fez que ela, perdeu o controle do carro e acabou a corrida novas pós alargadas.",
+        "ref_norm": "giancarlo fisichella perdeu o controle do carro e acabou a corrida logo após a largada ",
+        "hyp_norm": "shencarra fez que ela perdeu o controle do carro e acabou a corrida novas pós alargadas "
+      },
+      {
+        "ref": "O romantismo tinha um grande elemento de determinismo cultural, extraído de escritores como Goethe, Fichte e Schlegel.",
+        "hyp": "O Romantias mutiu um grande elemento de determinismo cultural, estraído de escritores como Goat, Fist e Skeletel.",
+        "ref_norm": "o romantismo tinha um grande elemento de determinismo cultural extraído de escritores como goethe fichte e schlegel ",
+        "hyp_norm": "o romantias mutiu um grande elemento de determinismo cultural estraído de escritores como goat fist e skeletel "
+      },
+      {
+        "ref": "O scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um novo computador ou começar um novo projeto.",
+        "hyp": "O SkyFolding não é um método de aprendizado, mas se uma ajuda para lunes que estão passando por uma nova experiência de aprendizado, como usar um computador ou começar um novo projeto.",
+        "ref_norm": "o scaffolding não é um método de aprendizado mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado como usar um novo computador ou começar um novo projeto ",
+        "hyp_norm": "o skyfolding não é um método de aprendizado mas se uma ajuda para lunes que estão passando por uma nova experiência de aprendizado como usar um computador ou começar um novo projeto "
+      },
+      {
+        "ref": "A parte central da meditação tibetana é o Deity Yoga. Através da visualização de várias divindades, os canais de energia são limpos, os chacras são ativados e a consciência da iluminação é criada.",
+        "hyp": "A parte central da meditação tipitana é o deitioga através da visualização de várias divindades, os canais de energia são limpos, os chácrição ativados e a consciência da iluminação é criada.",
+        "ref_norm": "a parte central da meditação tibetana é o deity yoga através da visualização de várias divindades os canais de energia são limpos os chacras são ativados e a consciência da iluminação é criada ",
+        "hyp_norm": "a parte central da meditação tipitana é o deitioga através da visualização de várias divindades os canais de energia são limpos os chácrição ativados e a consciência da iluminação é criada "
+      },
+      {
+        "ref": "Suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados, junto com um conjunto extra no céu da boca, o que mostra que nada que cruzasse seu caminho poderia escapar.",
+        "hyp": "Suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados, junto com o conjunto extra no céu da boca, o que mostra que nada que cruzar seu caminho poderia escapar.",
+        "ref_norm": "suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados junto com um conjunto extra no céu da boca o que mostra que nada que cruzasse seu caminho poderia escapar ",
+        "hyp_norm": "suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados junto com o conjunto extra no céu da boca o que mostra que nada que cruzar seu caminho poderia escapar "
+      },
+      {
+        "ref": "O acidente ocorreu em grande altitude no terreno montanhoso, e acredita-se que tenha sido causado por fogo inimigo.",
+        "hyp": "O acidente ocorreu em grande altitude no terreno monta-inuso e acredita-se que tenha sido causado por fogo inimigo.",
+        "ref_norm": "o acidente ocorreu em grande altitude no terreno montanhoso e acredita se que tenha sido causado por fogo inimigo ",
+        "hyp_norm": "o acidente ocorreu em grande altitude no terreno monta inuso e acredita se que tenha sido causado por fogo inimigo "
+      },
+      {
+        "ref": "Ele também estava envolvido na gravação de cédulas para muitos países, e exemplos recentes de seu trabalho incluíram os retratos do primeiro-ministro nas novas notas de 5 e 100 dólares canadenses.",
+        "hyp": "Ele também estava envolvido na gravação de cédulas para muitos países. E, exemplos recentes do seu trabalho incluíram os retrasso do primeiro ministro das novas notas de 500 dólares, canadências.",
+        "ref_norm": "ele também estava envolvido na gravação de cédulas para muitos países e exemplos recentes de seu trabalho incluíram os retratos do primeiro ministro nas novas notas de 5 e 100 dólares canadenses ",
+        "hyp_norm": "ele também estava envolvido na gravação de cédulas para muitos países e exemplos recentes do seu trabalho incluíram os retrasso do primeiro ministro das novas notas de 500 dólares canadências "
+      },
+      {
+        "ref": "Consequentemente, duas espécies de peixe entraram em extinção, e duas outras passaram a correr risco, como a espécie Gila cypha.",
+        "hyp": "Consequentemente, duas espécies de peixe entraram na extinção, e duas outras passaram a corre risco, como espécie gila-cifa.",
+        "ref_norm": "consequentemente duas espécies de peixe entraram em extinção e duas outras passaram a correr risco como a espécie gila cypha ",
+        "hyp_norm": "consequentemente duas espécies de peixe entraram na extinção e duas outras passaram a corre risco como espécie gila cifa "
+      },
+      {
+        "ref": "Os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal, afirmaram os pesquisadores da universidade.",
+        "hyp": "Os dois compostos reagem um com o outro para formar cristais, que podem bloquear a função renal, afirmaram os pesquisadores da Universidade.",
+        "ref_norm": "os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal afirmaram os pesquisadores da universidade ",
+        "hyp_norm": "os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal afirmaram os pesquisadores da universidade "
+      },
+      {
+        "ref": "Alguns cruzeiros mostram Berlim, Alemanha, nos panfletos. Como você pode ver no mapa acima, Berlim não fica perto do mar, e uma visita à cidade não está incluída no preço do cruzeiro.",
+        "hyp": "Alguns cruzeiros mostram Berlinha, Alemanha, nos panfletos. Como você pode ver no mapa acima, Berlinha não fica perto do mar e uma visita à cidade não está incluída no preço do cruzeiro.",
+        "ref_norm": "alguns cruzeiros mostram berlim alemanha nos panfletos como você pode ver no mapa acima berlim não fica perto do mar e uma visita à cidade não está incluída no preço do cruzeiro ",
+        "hyp_norm": "alguns cruzeiros mostram berlinha alemanha nos panfletos como você pode ver no mapa acima berlinha não fica perto do mar e uma visita à cidade não está incluída no preço do cruzeiro "
+      }
+    ],
+    "whistle-base (es) | CommonVoice17-pt-test": [
+      {
+        "ref": "Você poderia manter uma mesa para quatro, por favor?",
+        "hyp": "O sea, podría mantener una mesa para cuatro, por favor.",
+        "ref_norm": "você poderia manter uma mesa para quatro por favor ",
+        "hyp_norm": "o sea podría mantener una mesa para cuatro por favor "
+      },
+      {
+        "ref": "Amoritas, caldeus, elamitas, cuneiforme, zigurates",
+        "hyp": "Amoritas cantó Dios en la mitad de una forma y segura.",
+        "ref_norm": "amoritas caldeus elamitas cuneiforme zigurates",
+        "hyp_norm": "amoritas cantó dios en la mitad de una forma y segura "
+      },
+      {
+        "ref": "Esses serão os cinemas no ano novo.",
+        "hyp": "Esos serán cinemas nuevos nuevos.",
+        "ref_norm": "esses serão os cinemas no ano novo ",
+        "hyp_norm": "esos serán cinemas nuevos nuevos "
+      },
+      {
+        "ref": "Várias crianças praticando artes marciais com espadas de madeira",
+        "hyp": "Vales creo en su espacio con dos artes marciales, unos padres y madres.",
+        "ref_norm": "várias crianças praticando artes marciais com espadas de madeira",
+        "hyp_norm": "vales creo en su espacio con dos artes marciales unos padres y madres "
+      },
+      {
+        "ref": "Vale a pena considerar",
+        "hyp": "Vale pena considerar.",
+        "ref_norm": "vale a pena considerar",
+        "hyp_norm": "vale pena considerar "
+      },
+      {
+        "ref": "Quantas bebidas alcoólicas você consome por semana?",
+        "hyp": "¿Cuántas bibliotezas o cuál caso se consomme por sí mano?",
+        "ref_norm": "quantas bebidas alcoólicas você consome por semana ",
+        "hyp_norm": " cuántas bibliotezas o cuál caso se consomme por sí mano "
+      },
+      {
+        "ref": "Terei que sair na porrada",
+        "hyp": "Terek Sainapo had.",
+        "ref_norm": "terei que sair na porrada",
+        "hyp_norm": "terek sainapo had "
+      },
+      {
+        "ref": "De cada difamação, algo permanece.",
+        "hyp": "Ducade información a usted menos.",
+        "ref_norm": "de cada difamação algo permanece ",
+        "hyp_norm": "ducade información a usted menos "
+      },
+      {
+        "ref": "Teremos que correr se quisermos pegar o ônibus.",
+        "hyp": "Teremski cohesi, Giselle, Egar, Uons.",
+        "ref_norm": "teremos que correr se quisermos pegar o ônibus ",
+        "hyp_norm": "teremski cohesi giselle egar uons "
+      },
+      {
+        "ref": "Várias pessoas estão saindo no centro das atenções.",
+        "hyp": "Tres pesos están siguiendo nos centro de la tensuís.",
+        "ref_norm": "várias pessoas estão saindo no centro das atenções ",
+        "hyp_norm": "tres pesos están siguiendo nos centro de la tensuís "
+      },
+      {
+        "ref": "O ato também foi feito em frente à embaixada",
+        "hyp": "Guarto y también fue fácil en frío y en bachilla.",
+        "ref_norm": "o ato também foi feito em frente à embaixada",
+        "hyp_norm": "guarto y también fue fácil en frío y en bachilla "
+      },
+      {
+        "ref": "prestarão",
+        "hyp": "Prestarán",
+        "ref_norm": "prestarão",
+        "hyp_norm": "prestarán"
+      }
+    ],
+    "whistle-base (auto) | CommonVoice17-pt-test": [
+      {
+        "ref": "Você poderia manter uma mesa para quatro, por favor?",
+        "hyp": "O sea, podría mantener una mesa para cuatro, por favor.",
+        "ref_norm": "você poderia manter uma mesa para quatro por favor ",
+        "hyp_norm": "o sea podría mantener una mesa para cuatro por favor "
+      },
+      {
+        "ref": "Amoritas, caldeus, elamitas, cuneiforme, zigurates",
+        "hyp": "Hamoritas Kant deus Elamitas Uniformiziguratz.",
+        "ref_norm": "amoritas caldeus elamitas cuneiforme zigurates",
+        "hyp_norm": "hamoritas kant deus elamitas uniformiziguratz "
+      },
+      {
+        "ref": "Esses serão os cinemas no ano novo.",
+        "hyp": "Es ist seraum, sie nehmen es nur noch nur.",
+        "ref_norm": "esses serão os cinemas no ano novo ",
+        "hyp_norm": "es ist seraum sie nehmen es nur noch nur "
+      },
+      {
+        "ref": "Várias crianças praticando artes marciais com espadas de madeira",
+        "hyp": "Vales creo en su espacio con dos artes marciales, unos padres y madres.",
+        "ref_norm": "várias crianças praticando artes marciais com espadas de madeira",
+        "hyp_norm": "vales creo en su espacio con dos artes marciales unos padres y madres "
+      },
+      {
+        "ref": "Vale a pena considerar",
+        "hyp": "Valépena considérait.",
+        "ref_norm": "vale a pena considerar",
+        "hyp_norm": "valépena considérait "
+      },
+      {
+        "ref": "Quantas bebidas alcoólicas você consome por semana?",
+        "hyp": "Quanta sbiguide sarà qualcosa che si consomma più semana?",
+        "ref_norm": "quantas bebidas alcoólicas você consome por semana ",
+        "hyp_norm": "quanta sbiguide sarà qualcosa che si consomma più semana "
+      },
+      {
+        "ref": "Terei que sair na porrada",
+        "hyp": "Terek Sainapo had.",
+        "ref_norm": "terei que sair na porrada",
+        "hyp_norm": "terek sainapo had "
+      },
+      {
+        "ref": "De cada difamação, algo permanece.",
+        "hyp": "J’ai cadré une formation en gouvernance.",
+        "ref_norm": "de cada difamação algo permanece ",
+        "hyp_norm": "j ai cadré une formation en gouvernance "
+      },
+      {
+        "ref": "Teremos que correr se quisermos pegar o ônibus.",
+        "hyp": "Der himmlische Kohässe Gesellschaft wäre gar uns.",
+        "ref_norm": "teremos que correr se quisermos pegar o ônibus ",
+        "hyp_norm": "der himmlische kohässe gesellschaft wäre gar uns "
+      },
+      {
+        "ref": "Várias pessoas estão saindo no centro das atenções.",
+        "hyp": "Titus pursuers is still signed on the Central Data Town Swiss.",
+        "ref_norm": "várias pessoas estão saindo no centro das atenções ",
+        "hyp_norm": "titus pursuers is still signed on the central data town swiss "
+      },
+      {
+        "ref": "O ato também foi feito em frente à embaixada",
+        "hyp": "The water can vent by faith and encourage their own bachelor.",
+        "ref_norm": "o ato também foi feito em frente à embaixada",
+        "hyp_norm": "the water can vent by faith and encourage their own bachelor "
+      },
+      {
+        "ref": "prestarão",
+        "hyp": "Prestarán",
+        "ref_norm": "prestarão",
+        "hyp_norm": "prestarán"
+      }
+    ],
+    "faster-whisper-tiny | CommonVoice17-pt-test": [
+      {
+        "ref": "Você poderia manter uma mesa para quatro, por favor?",
+        "hyp": "Você poderia manter uma mesa para quatro por favor.",
+        "ref_norm": "você poderia manter uma mesa para quatro por favor ",
+        "hyp_norm": "você poderia manter uma mesa para quatro por favor "
+      },
+      {
+        "ref": "Amoritas, caldeus, elamitas, cuneiforme, zigurates",
+        "hyp": "Amoritas cadê-os, enamitas, punem-formes e grátis.",
+        "ref_norm": "amoritas caldeus elamitas cuneiforme zigurates",
+        "hyp_norm": "amoritas cadê os enamitas punem formes e grátis "
+      },
+      {
+        "ref": "Esses serão os cinemas no ano novo.",
+        "hyp": "E esses serão cinema no ano novo.",
+        "ref_norm": "esses serão os cinemas no ano novo ",
+        "hyp_norm": "e esses serão cinema no ano novo "
+      },
+      {
+        "ref": "Várias crianças praticando artes marciais com espadas de madeira",
+        "hyp": "várias crianças praticando arques marciais com espalhas de madeira.",
+        "ref_norm": "várias crianças praticando artes marciais com espadas de madeira",
+        "hyp_norm": "várias crianças praticando arques marciais com espalhas de madeira "
+      },
+      {
+        "ref": "Vale a pena considerar",
+        "hyp": "Vale a pena considerar.",
+        "ref_norm": "vale a pena considerar",
+        "hyp_norm": "vale a pena considerar "
+      },
+      {
+        "ref": "Quantas bebidas alcoólicas você consome por semana?",
+        "hyp": "Quantas bebidas há alcóricas você consou um porcinado?",
+        "ref_norm": "quantas bebidas alcoólicas você consome por semana ",
+        "hyp_norm": "quantas bebidas há alcóricas você consou um porcinado "
+      },
+      {
+        "ref": "Terei que sair na porrada",
+        "hyp": "Terei que saí na pojada!",
+        "ref_norm": "terei que sair na porrada",
+        "hyp_norm": "terei que saí na pojada "
+      },
+      {
+        "ref": "De cada difamação, algo permanece.",
+        "hyp": "de cada informação ao ter uma nece.",
+        "ref_norm": "de cada difamação algo permanece ",
+        "hyp_norm": "de cada informação ao ter uma nece "
+      },
+      {
+        "ref": "Teremos que correr se quisermos pegar o ônibus.",
+        "hyp": "Teríamos que correr se quiser pegar o ONU.",
+        "ref_norm": "teremos que correr se quisermos pegar o ônibus ",
+        "hyp_norm": "teríamos que correr se quiser pegar o onu "
+      },
+      {
+        "ref": "Várias pessoas estão saindo no centro das atenções.",
+        "hyp": "várias pessoas estão saindo no centro da hotel suíso",
+        "ref_norm": "várias pessoas estão saindo no centro das atenções ",
+        "hyp_norm": "várias pessoas estão saindo no centro da hotel suíso"
+      },
+      {
+        "ref": "O ato também foi feito em frente à embaixada",
+        "hyp": "E lá tem que ser um bem forte, tem que ser um bem forte",
+        "ref_norm": "o ato também foi feito em frente à embaixada",
+        "hyp_norm": "e lá tem que ser um bem forte tem que ser um bem forte"
+      },
+      {
+        "ref": "prestarão",
+        "hyp": "Pesta lá.",
+        "ref_norm": "prestarão",
+        "hyp_norm": "pesta lá "
+      }
+    ],
+    "faster-whisper-base | CommonVoice17-pt-test": [
+      {
+        "ref": "Você poderia manter uma mesa para quatro, por favor?",
+        "hyp": "Você poderia manter uma mesa para 4 por favor?",
+        "ref_norm": "você poderia manter uma mesa para quatro por favor ",
+        "hyp_norm": "você poderia manter uma mesa para 4 por favor "
+      },
+      {
+        "ref": "Amoritas, caldeus, elamitas, cuneiforme, zigurates",
+        "hyp": "Amoritas, canteus, enlamitas, funer formas e grátis.",
+        "ref_norm": "amoritas caldeus elamitas cuneiforme zigurates",
+        "hyp_norm": "amoritas canteus enlamitas funer formas e grátis "
+      },
+      {
+        "ref": "Esses serão os cinemas no ano novo.",
+        "hyp": "Esses serão cinemas no ano novo.",
+        "ref_norm": "esses serão os cinemas no ano novo ",
+        "hyp_norm": "esses serão cinemas no ano novo "
+      },
+      {
+        "ref": "Várias crianças praticando artes marciais com espadas de madeira",
+        "hyp": "Várias crianças praticando artes marciais com espalhas de madeira.",
+        "ref_norm": "várias crianças praticando artes marciais com espadas de madeira",
+        "hyp_norm": "várias crianças praticando artes marciais com espalhas de madeira "
+      },
+      {
+        "ref": "Vale a pena considerar",
+        "hyp": "Vale a pena considerar.",
+        "ref_norm": "vale a pena considerar",
+        "hyp_norm": "vale a pena considerar "
+      },
+      {
+        "ref": "Quantas bebidas alcoólicas você consome por semana?",
+        "hyp": "Quantas bebidas alcóricas você consumam por semana?",
+        "ref_norm": "quantas bebidas alcoólicas você consome por semana ",
+        "hyp_norm": "quantas bebidas alcóricas você consumam por semana "
+      },
+      {
+        "ref": "Terei que sair na porrada",
+        "hyp": "Terei que sair na porrada.",
+        "ref_norm": "terei que sair na porrada",
+        "hyp_norm": "terei que sair na porrada "
+      },
+      {
+        "ref": "De cada difamação, algo permanece.",
+        "hyp": "de cada informação algo permanece.",
+        "ref_norm": "de cada difamação algo permanece ",
+        "hyp_norm": "de cada informação algo permanece "
+      },
+      {
+        "ref": "Teremos que correr se quisermos pegar o ônibus.",
+        "hyp": "Teremos que correr se quiser pegar o Onos.",
+        "ref_norm": "teremos que correr se quisermos pegar o ônibus ",
+        "hyp_norm": "teremos que correr se quiser pegar o onos "
+      },
+      {
+        "ref": "Várias pessoas estão saindo no centro das atenções.",
+        "hyp": "Várias pessoas estão saindo no centro da douta insuência.",
+        "ref_norm": "várias pessoas estão saindo no centro das atenções ",
+        "hyp_norm": "várias pessoas estão saindo no centro da douta insuência "
+      },
+      {
+        "ref": "O ato também foi feito em frente à embaixada",
+        "hyp": "Aonde eu vou fazer um detalhe do que eu vou fazer, eu vou fazer um detalhe de que eu vou fazer.",
+        "ref_norm": "o ato também foi feito em frente à embaixada",
+        "hyp_norm": "aonde eu vou fazer um detalhe do que eu vou fazer eu vou fazer um detalhe de que eu vou fazer "
+      },
+      {
+        "ref": "prestarão",
+        "hyp": "Prestaram.",
+        "ref_norm": "prestarão",
+        "hyp_norm": "prestaram "
+      }
+    ]
+  }
+}

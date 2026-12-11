@@ -1,0 +1,178 @@
+{
+  "metrics": [
+    {
+      "model": "whistle-ptbr-v5-soup",
+      "dataset": "FLEURS-pt_br-test",
+      "language_arg": "pt",
+      "n_clips": 909,
+      "audio_sec": 11354.0,
+      "wer_pct": 19.01,
+      "cer_pct": 7.94,
+      "rtf": 0.0454,
+      "p50_ms": 528.4,
+      "size_mb": 28.1
+    },
+    {
+      "model": "whistle-ptbr-v5-soup",
+      "dataset": "CommonVoice17-pt-test",
+      "language_arg": "pt",
+      "n_clips": 300,
+      "audio_sec": 1392.3,
+      "wer_pct": 22.49,
+      "cer_pct": 8.38,
+      "rtf": 0.0359,
+      "p50_ms": 162.9,
+      "size_mb": 28.1
+    }
+  ],
+  "samples": {
+    "whistle-ptbr-v5-soup | FLEURS-pt_br-test": [
+      {
+        "ref": "Segundo informações, ele estava na casa dos 20 anos. Em uma declaração, Bieber disse que, \"embora eu não estivesse presente nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima\".",
+        "hyp": "Segundo informações, ele estava na casa dos vinte anos. Em uma declaração, Bíberg disse que, embora eu não tivesse presente nem diretamente envolvido neste trágico incidente, meus pensamentos e orações estão com a família da vítima.",
+        "ref_norm": "segundo informações ele estava na casa dos 20 anos em uma declaração bieber disse que embora eu não estivesse presente nem diretamente envolvido neste trágico incidente meus pensamentos e orações estão com a família da vítima ",
+        "hyp_norm": "segundo informações ele estava na casa dos vinte anos em uma declaração bíberg disse que embora eu não tivesse presente nem diretamente envolvido neste trágico incidente meus pensamentos e orações estão com a família da vítima "
+      },
+      {
+        "ref": "Construída pelos egípcios no século 3 A.C., a Grande Pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos.",
+        "hyp": "Construída pelos Egípios no século 3 antes de Cristo, a grande pirâmide é uma das muitas grandes estruturas da pirâmide construídas para como raro faraos mortos.",
+        "ref_norm": "construída pelos egípcios no século 3 a c a grande pirâmide é uma das muitas grandes estruturas de pirâmide construídas para honrar faraós mortos ",
+        "hyp_norm": "construída pelos egípios no século 3 antes de cristo a grande pirâmide é uma das muitas grandes estruturas da pirâmide construídas para como raro faraos mortos "
+      },
+      {
+        "ref": "Giancarlo Fisichella perdeu o controle do carro e acabou a corrida logo após a largada.",
+        "hyp": "Chem carro fez aquela, perdeu o controle do carro e acabou a corrinda logo a posta largada.",
+        "ref_norm": "giancarlo fisichella perdeu o controle do carro e acabou a corrida logo após a largada ",
+        "hyp_norm": "chem carro fez aquela perdeu o controle do carro e acabou a corrinda logo a posta largada "
+      },
+      {
+        "ref": "O romantismo tinha um grande elemento de determinismo cultural, extraído de escritores como Goethe, Fichte e Schlegel.",
+        "hyp": "O romantismo tinha um grande elemento de determinesma futural, extraído de escritores como Gold, Fist e Skillagel.",
+        "ref_norm": "o romantismo tinha um grande elemento de determinismo cultural extraído de escritores como goethe fichte e schlegel ",
+        "hyp_norm": "o romantismo tinha um grande elemento de determinesma futural extraído de escritores como gold fist e skillagel "
+      },
+      {
+        "ref": "O scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um novo computador ou começar um novo projeto.",
+        "hyp": "O Skyfolding não é um método de aprendizado, mas se uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usaram computador ou começaram novo projeto.",
+        "ref_norm": "o scaffolding não é um método de aprendizado mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado como usar um novo computador ou começar um novo projeto ",
+        "hyp_norm": "o skyfolding não é um método de aprendizado mas se uma ajuda para alunos que estão passando por uma nova experiência de aprendizado como usaram computador ou começaram novo projeto "
+      },
+      {
+        "ref": "A parte central da meditação tibetana é o Deity Yoga. Através da visualização de várias divindades, os canais de energia são limpos, os chacras são ativados e a consciência da iluminação é criada.",
+        "hyp": "A parte central da meditação tipiteira é o Deityyoga, através da visualização de várias dividades, os canais de energia são limpos, o chacra são ativados e a consciência da iluminação acriada.",
+        "ref_norm": "a parte central da meditação tibetana é o deity yoga através da visualização de várias divindades os canais de energia são limpos os chacras são ativados e a consciência da iluminação é criada ",
+        "hyp_norm": "a parte central da meditação tipiteira é o deityyoga através da visualização de várias dividades os canais de energia são limpos o chacra são ativados e a consciência da iluminação acriada "
+      },
+      {
+        "ref": "Suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados, junto com um conjunto extra no céu da boca, o que mostra que nada que cruzasse seu caminho poderia escapar.",
+        "hyp": "Suas longas mandíbulas eram cravejadas com mais de setenta dentes afiados, junto com o conjunto extra no seu da boca, o que mostra que nada que cruzasse seu caminho poderia escapar.",
+        "ref_norm": "suas longas mandíbulas eram cravejadas com mais de 70 dentes afiados junto com um conjunto extra no céu da boca o que mostra que nada que cruzasse seu caminho poderia escapar ",
+        "hyp_norm": "suas longas mandíbulas eram cravejadas com mais de setenta dentes afiados junto com o conjunto extra no seu da boca o que mostra que nada que cruzasse seu caminho poderia escapar "
+      },
+      {
+        "ref": "O acidente ocorreu em grande altitude no terreno montanhoso, e acredita-se que tenha sido causado por fogo inimigo.",
+        "hyp": "O acidente ocorreu em grande atitude no terreno montanhoso e acredita-se que tem sido causado por fogo inimigo.",
+        "ref_norm": "o acidente ocorreu em grande altitude no terreno montanhoso e acredita se que tenha sido causado por fogo inimigo ",
+        "hyp_norm": "o acidente ocorreu em grande atitude no terreno montanhoso e acredita se que tem sido causado por fogo inimigo "
+      },
+      {
+        "ref": "Ele também estava envolvido na gravação de cédulas para muitos países, e exemplos recentes de seu trabalho incluíram os retratos do primeiro-ministro nas novas notas de 5 e 100 dólares canadenses.",
+        "hyp": "Ele também estava embuvido uma gravação de sédulas para muitos países e exemplos recentes do seu trabalho incluíramos e traço do primeiro ministro das novas notas de cinco e centéios candidêncios.",
+        "ref_norm": "ele também estava envolvido na gravação de cédulas para muitos países e exemplos recentes de seu trabalho incluíram os retratos do primeiro ministro nas novas notas de 5 e 100 dólares canadenses ",
+        "hyp_norm": "ele também estava embuvido uma gravação de sédulas para muitos países e exemplos recentes do seu trabalho incluíramos e traço do primeiro ministro das novas notas de cinco e centéios candidêncios "
+      },
+      {
+        "ref": "Consequentemente, duas espécies de peixe entraram em extinção, e duas outras passaram a correr risco, como a espécie Gila cypha.",
+        "hyp": "Consequentemente, duas espécies de peixe entraram na extensão e duas outras passaram a correr risco, como a espécie gilacifa.",
+        "ref_norm": "consequentemente duas espécies de peixe entraram em extinção e duas outras passaram a correr risco como a espécie gila cypha ",
+        "hyp_norm": "consequentemente duas espécies de peixe entraram na extensão e duas outras passaram a correr risco como a espécie gilacifa "
+      },
+      {
+        "ref": "Os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal, afirmaram os pesquisadores da universidade.",
+        "hyp": "Os dois compostos reagem um com o outro para formar cristais, que podem bloquear a função renal, afirmaram os precisadores da universidade.",
+        "ref_norm": "os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal afirmaram os pesquisadores da universidade ",
+        "hyp_norm": "os dois compostos reagem um com o outro para formar cristais que podem bloquear a função renal afirmaram os precisadores da universidade "
+      },
+      {
+        "ref": "Alguns cruzeiros mostram Berlim, Alemanha, nos panfletos. Como você pode ver no mapa acima, Berlim não fica perto do mar, e uma visita à cidade não está incluída no preço do cruzeiro.",
+        "hyp": "Alguns cruzeiros mostram Berlin, Alemanha, nos panfletos, como você pode ver no mapa cima, Berlin não fica perto do mar, e uma visita à cidade não está incluida no preço do cruzeiro.",
+        "ref_norm": "alguns cruzeiros mostram berlim alemanha nos panfletos como você pode ver no mapa acima berlim não fica perto do mar e uma visita à cidade não está incluída no preço do cruzeiro ",
+        "hyp_norm": "alguns cruzeiros mostram berlin alemanha nos panfletos como você pode ver no mapa cima berlin não fica perto do mar e uma visita à cidade não está incluida no preço do cruzeiro "
+      }
+    ],
+    "whistle-ptbr-v5-soup | CommonVoice17-pt-test": [
+      {
+        "ref": "Você poderia manter uma mesa para quatro, por favor?",
+        "hyp": "Você poderia manter uma mesa para quatro, por favor?",
+        "ref_norm": "você poderia manter uma mesa para quatro por favor ",
+        "hyp_norm": "você poderia manter uma mesa para quatro por favor "
+      },
+      {
+        "ref": "Amoritas, caldeus, elamitas, cuneiforme, zigurates",
+        "hyp": "Amoritas, canteus, enamitas, planeiformes e gratos",
+        "ref_norm": "amoritas caldeus elamitas cuneiforme zigurates",
+        "hyp_norm": "amoritas canteus enamitas planeiformes e gratos"
+      },
+      {
+        "ref": "Esses serão os cinemas no ano novo.",
+        "hyp": "Esses serão cinemas no ano novo.",
+        "ref_norm": "esses serão os cinemas no ano novo ",
+        "hyp_norm": "esses serão cinemas no ano novo "
+      },
+      {
+        "ref": "Várias crianças praticando artes marciais com espadas de madeira",
+        "hyp": "Várias crianças praticando artes marciais com espadas de madeira.",
+        "ref_norm": "várias crianças praticando artes marciais com espadas de madeira",
+        "hyp_norm": "várias crianças praticando artes marciais com espadas de madeira "
+      },
+      {
+        "ref": "Vale a pena considerar",
+        "hyp": "Vale a pena considerar.",
+        "ref_norm": "vale a pena considerar",
+        "hyp_norm": "vale a pena considerar "
+      },
+      {
+        "ref": "Quantas bebidas alcoólicas você consome por semana?",
+        "hyp": "Quantas bebidas alcoóricas você consuma por semana?",
+        "ref_norm": "quantas bebidas alcoólicas você consome por semana ",
+        "hyp_norm": "quantas bebidas alcoóricas você consuma por semana "
+      },
+      {
+        "ref": "Terei que sair na porrada",
+        "hyp": "Terei que sair na porrada.",
+        "ref_norm": "terei que sair na porrada",
+        "hyp_norm": "terei que sair na porrada "
+      },
+      {
+        "ref": "De cada difamação, algo permanece.",
+        "hyp": "De cada de formação algo permanece.",
+        "ref_norm": "de cada difamação algo permanece ",
+        "hyp_norm": "de cada de formação algo permanece "
+      },
+      {
+        "ref": "Teremos que correr se quisermos pegar o ônibus.",
+        "hyp": "Teremos que correr-se quisendo pegar o onos.",
+        "ref_norm": "teremos que correr se quisermos pegar o ônibus ",
+        "hyp_norm": "teremos que correr se quisendo pegar o onos "
+      },
+      {
+        "ref": "Várias pessoas estão saindo no centro das atenções.",
+        "hyp": "Tórias pessoas estão saindo no centro das atensões.",
+        "ref_norm": "várias pessoas estão saindo no centro das atenções ",
+        "hyp_norm": "tórias pessoas estão saindo no centro das atensões "
+      },
+      {
+        "ref": "O ato também foi feito em frente à embaixada",
+        "hyp": "O lato também foi feito em frente à embaixada.",
+        "ref_norm": "o ato também foi feito em frente à embaixada",
+        "hyp_norm": "o lato também foi feito em frente à embaixada "
+      },
+      {
+        "ref": "prestarão",
+        "hyp": "Prestaram",
+        "ref_norm": "prestarão",
+        "hyp_norm": "prestaram"
+      }
+    ]
+  }
+}
