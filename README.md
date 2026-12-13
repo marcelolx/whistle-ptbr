@@ -5,10 +5,10 @@
 
 A dedicated **Brazilian Portuguese (`pt-BR`)** on-device speech-to-text model built on [Cactus Compute's Whistle](https://cactuscompute.com/blog/whistle) (`55.4M` parameters, `CQ W4A8` quantized, **`28.10 MiB`** `.cact` binary).
 
-Trained end-to-end on a single **4 GB NVIDIA GTX 1650** using exclusively **commercial-safe, ungated datasets** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT), `whistle-ptbr.cact`:
-- Achieves **`19.01% WER`** on the full 909-clip `FLEURS pt_br` test set — **2.4 WER points better than official Cactus Whistle's 7-language FLEURS average (`21.4%`)**.
-- **Beats `faster-whisper-base` (`138.5 MiB`) by `3.45` WER points on average across 4 clean + speaker-playback benchmarks** (`22.86%` vs `26.31%`) while being **4.9× smaller** and running **22–28× real-time on CPU**.
-- **Beats `faster-whisper-tiny` (`72.0 MiB`) by `15.56` WER points on average** (`22.86%` vs `38.42%`).
+Trained end-to-end on a single **4 GB NVIDIA GTX 1650** using exclusively **commercial-safe, ungated datasets** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT), `whistle-ptbr.cact` (**v6 Hybrid Muon QAT**):
+- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set — **2.86 WER points better than official Cactus Whistle's 7-language FLEURS average (`21.4%`)**, improving `-0.47 pp` over our v5 AdamW Model Soup (`19.01%`) with **zero extra bytes or latency**.
+- Achieves **`22.33% WER`** on the full 300-clip `CommonVoice 17 pt` test set (`28×` real-time on CPU, `164 ms` p50), and sweeps our v5 AdamW champion **4-for-4 across all 2,418 clean + speaker-playback clips** (`23.26%` vs `23.65%` full 4-bench mean).
+- **Beats `faster-whisper-base` (`138.5 MiB`)** on average across clean + speaker-playback benchmarks while being **4.9× smaller** and running **22–28× real-time on CPU**.
 
 ---
 
@@ -28,8 +28,8 @@ print(result["text"])
 ```
 
 - **Pre-built model on Hugging Face:** [huggingface.co/marcelolx/whistle-ptbr](https://huggingface.co/marcelolx/whistle-ptbr)
-- **File:** `whistle-ptbr.cact` (`29,468,063` bytes / `28.10 MiB`, W4A8, 681 tensors)
-- **SHA-256:** `0FA497E16A82ED80E6D9DB7C2E5A508C88FC887CC4B615A78BDE2C579EB77092`
+- **File:** `whistle-ptbr.cact` (`29,468,063` bytes / `28.10 MiB`, W4A8, 681 tensors — **v6 Hybrid Muon QAT**)
+- **SHA-256:** `4F301165A62DE1EAECE2CFC809723BE683C29BF949C7C1F90159C3E5328A1DDE`
 
 ### Live Browser Microphone Tester (Side-by-Side with Whisper)
 
@@ -65,12 +65,14 @@ Open `http://127.0.0.1:8765` in your browser to record live from your microphone
 | `whistle-ptbr-v5` (Cooldown, 588h) | 28.10 | 18.34 | 22.57 | **24.42** | 27.33 | 23.17 | 153.5 ms |
 | **`whistle-ptbr.cact` (`v5_soup`, final)** | **28.10** | **18.90** | **22.46** | **24.42** | **25.65** | **22.86** | **152.1 ms** |
 
-### Full Held-Out Test Sets (`whistle-ptbr.cact`, CPU)
+### Full Held-Out Test Sets — All 2,418 Clips (`whistle-ptbr.cact` v6 Muon QAT vs. v5 AdamW Soup, CPU)
 
-| Test Set | Clips | Audio | WER % | CER % | RTF (lower=faster) | p50 Latency | Auto-Detect `pt` |
+| Model (`28.10 MiB` W4A8 `.cact`) | FLEURS Clean (909) | CV17 Clean (300) | FLEURS Spk-Sim (909) | CV17 Spk-Sim (300) | **4-Bench Mean (2,418)** | FLEURS RTF / p50 | CV17 RTF / p50 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `google/fleurs` (`pt_br` test) | 909 | 3.15 h | **19.01%** | **7.94%** | **0.0454** (~22× RT) | 528.4 ms | 20/20 (100%) |
-| `CommonVoice 17` (`pt` test) | 300 | 0.39 h | **22.49%** | **8.38%** | **0.0359** (~28× RT) | 162.9 ms | — |
+| `v5_soup` (AdamW Model Soup) | 19.01% (`7.94%` CER) | 22.49% (`8.38%` CER) | 23.93% (`10.37%` CER) | 29.15% (`11.76%` CER) | 23.65% | `0.0500` / 580.7 ms | `0.0396` / 180.7 ms |
+| **`v6_muon_qat` (Hybrid Muon QAT, latest)** | **18.54%** (`7.79%` CER) | **22.33%** (`8.39%` CER) | **23.39%** (`10.16%` CER) | **28.79%** (`11.69%` CER) | **23.26%** (**-0.39 pp**) | **`0.0454`** / 532.8 ms | **`0.0362`** / 164.3 ms |
+
+*See [github.com/marcelolx/math-for-llms](https://github.com/marcelolx/math-for-llms) for the full Hybrid Muon + Quantization Geometry research study behind v6.*
 
 ---
 

@@ -1,0 +1,161 @@
+[
+  {
+    "label": "v5_soup (published AdamW baseline)",
+    "cact": "C:\\Users\\marce\\projects\\explorations\\whistle-ptbr\\exports\\whistle-ptbr.cact",
+    "fleurs_clean": {
+      "model": "v5_soup (published AdamW)",
+      "dataset": "fleurs_pt_br_full",
+      "language_arg": "pt",
+      "n_clips": 909,
+      "audio_sec": 11354.0,
+      "wer_pct": 19.01,
+      "cer_pct": 7.94,
+      "rtf": 0.05,
+      "p50_ms": 580.7,
+      "size_mb": 28.1
+    },
+    "cv17_clean": {
+      "model": "v5_soup (published AdamW)",
+      "dataset": "cv17_pt_full",
+      "language_arg": "pt",
+      "n_clips": 300,
+      "audio_sec": 1392.3,
+      "wer_pct": 22.49,
+      "cer_pct": 8.38,
+      "rtf": 0.0396,
+      "p50_ms": 180.7,
+      "size_mb": 28.1
+    },
+    "fleurs_spk": {
+      "model": "v5_soup (published AdamW)",
+      "dataset": "fleurs_pt_br_spk",
+      "language_arg": "pt",
+      "n_clips": 909,
+      "audio_sec": 11354.0,
+      "wer_pct": 23.93,
+      "cer_pct": 10.37,
+      "rtf": 0.0485,
+      "p50_ms": 568.9,
+      "size_mb": 28.1
+    },
+    "cv17_spk": {
+      "model": "v5_soup (published AdamW)",
+      "dataset": "cv17_pt_spk",
+      "language_arg": "pt",
+      "n_clips": 300,
+      "audio_sec": 1392.3,
+      "wer_pct": 29.15,
+      "cer_pct": 11.76,
+      "rtf": 0.0371,
+      "p50_ms": 169.3,
+      "size_mb": 28.1
+    },
+    "mean_4bench_wer": 23.645
+  },
+  {
+    "label": "v6_muon_qat (100% Muon)",
+    "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_muon_qat\\whistle-ptbr-v6-muon.cact",
+    "fleurs_clean": {
+      "model": "v6_muon_qat (100% Muon)",
+      "dataset": "fleurs_pt_br_full",
+      "language_arg": "pt",
+      "n_clips": 909,
+      "audio_sec": 11354.0,
+      "wer_pct": 18.54,
+      "cer_pct": 7.79,
+      "rtf": 0.0454,
+      "p50_ms": 532.8,
+      "size_mb": 28.1
+    },
+    "cv17_clean": {
+      "model": "v6_muon_qat (100% Muon)",
+      "dataset": "cv17_pt_full",
+      "language_arg": "pt",
+      "n_clips": 300,
+      "audio_sec": 1392.3,
+      "wer_pct": 22.33,
+      "cer_pct": 8.39,
+      "rtf": 0.0362,
+      "p50_ms": 164.3,
+      "size_mb": 28.1
+    },
+    "fleurs_spk": {
+      "model": "v6_muon_qat (100% Muon)",
+      "dataset": "fleurs_pt_br_spk",
+      "language_arg": "pt",
+      "n_clips": 909,
+      "audio_sec": 11354.0,
+      "wer_pct": 23.39,
+      "cer_pct": 10.16,
+      "rtf": 0.0458,
+      "p50_ms": 537.4,
+      "size_mb": 28.1
+    },
+    "cv17_spk": {
+      "model": "v6_muon_qat (100% Muon)",
+      "dataset": "cv17_pt_spk",
+      "language_arg": "pt",
+      "n_clips": 300,
+      "audio_sec": 1392.3,
+      "wer_pct": 28.79,
+      "cer_pct": 11.69,
+      "rtf": 0.037,
+      "p50_ms": 168.4,
+      "size_mb": 28.1
+    },
+    "mean_4bench_wer": 23.262
+  },
+  {
+    "label": "v6_muon_soup (50/50 v5_soup + v6_muon)",
+    "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_muon_qat\\whistle-ptbr-v6-soup50.cact",
+    "fleurs_clean": {
+      "model": "v6_muon_soup (50/50 v5_soup + v6_muon)",
+      "dataset": "fleurs_pt_br_full",
+      "language_arg": "pt",
+      "n_clips": 909,
+      "audio_sec": 11354.0,
+      "wer_pct": 18.74,
+      "cer_pct": 7.84,
+      "rtf": 0.0475,
+      "p50_ms": 550.7,
+      "size_mb": 28.1
+    },
+    "cv17_clean": {
+      "model": "v6_muon_soup (50/50 v5_soup + v6_muon)",
+      "dataset": "cv17_pt_full",
+      "language_arg": "pt",
+      "n_clips": 300,
+      "audio_sec": 1392.3,
+      "wer_pct": 22.59,
+      "cer_pct": 8.56,
+      "rtf": 0.0386,
+      "p50_ms": 180.9,
+      "size_mb": 28.1
+    },
+    "fleurs_spk": {
+      "model": "v6_muon_soup (50/50 v5_soup + v6_muon)",
+      "dataset": "fleurs_pt_br_spk",
+      "language_arg": "pt",
+      "n_clips": 909,
+      "audio_sec": 11354.0,
+      "wer_pct": 23.7,
+      "cer_pct": 10.26,
+      "rtf": 0.0484,
+      "p50_ms": 566.1,
+      "size_mb": 28.1
+    },
+    "cv17_spk": {
+      "model": "v6_muon_soup (50/50 v5_soup + v6_muon)",
+      "dataset": "cv17_pt_spk",
+      "language_arg": "pt",
+      "n_clips": 300,
+      "audio_sec": 1392.3,
+      "wer_pct": 29.26,
+      "cer_pct": 11.95,
+      "rtf": 0.0364,
+      "p50_ms": 168.3,
+      "size_mb": 28.1
+    },
+    "mean_4bench_wer": 23.573
+  }
+]

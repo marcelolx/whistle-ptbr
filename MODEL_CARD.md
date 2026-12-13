@@ -36,9 +36,9 @@ model-index:
       split: test
     metrics:
     - type: wer
-      value: 19.01
+      value: 18.54
     - type: cer
-      value: 7.94
+      value: 7.79
   - task:
       type: automatic-speech-recognition
     dataset:
@@ -48,9 +48,9 @@ model-index:
       split: test
     metrics:
     - type: wer
-      value: 22.49
+      value: 22.33
     - type: cer
-      value: 8.38
+      value: 8.39
 ---
 
 # Whistle PT-BR (`whistle-ptbr.cact`)
@@ -59,9 +59,9 @@ model-index:
 
 - **Full training code, benchmarks & replication guide:** [github.com/marcelolx/whistle-ptbr](https://github.com/marcelolx/whistle-ptbr)
 
-Trained exclusively on **~622 hours of commercial-safe, permissively licensed Portuguese speech** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT) with SpecAugment, simulated room reverb, speaker/mic EQ, colored ambient noise, CPU-RAM EMA, and linear Model Soup (`0.35 × v4 + 0.65 × v5`), it:
-- Achieves **`19.01% WER`** on the full 909-clip `FLEURS pt_br` test set (**2.4 pts better** than official Whistle's 7-language FLEURS average of `21.4%`).
-- **Beats `faster-whisper-base` (`138.5 MiB`) by `3.45` WER points on average across clean + speaker-playback benchmarks** while being **4.9× smaller** and running at **22–28× real-time on CPU**.
+Trained exclusively on **~622 hours of commercial-safe, permissively licensed Portuguese speech** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT) with SpecAugment, simulated room reverb, speaker/mic EQ, colored ambient noise, CPU-RAM EMA, linear Model Soup (`v5_soup`), and **Hybrid Muon CQ W4A8 QAT (`v6_muon_qat`)**, it:
+- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set (**2.86 pts better** than official Whistle's 7-language FLEURS average of `21.4%`, and **-0.47 pp** better than our v5 AdamW checkpoint at identical `28.10 MiB` size).
+- Sweeps our previous v5 AdamW champion **4-for-4 across all 2,418 full clean + speaker-playback clips** (`23.26%` vs `23.65%` 4-bench mean) while being **4.9× smaller than `faster-whisper-base` (`138.5 MiB`)** and running at **22–28× real-time on CPU**.
 
 ## Benchmarks (CPU, Greedy Decoding)
 
@@ -74,10 +74,13 @@ Trained exclusively on **~622 hours of commercial-safe, permissively licensed Po
 | `faster-whisper-base` (int8 CPU) | 138.49 | **16.65** | 30.37 | **22.50** | 35.73 | 26.31 | 674.8 ms |
 | **`whistle-ptbr.cact` (this model)** | **28.10** | **18.90** | **22.46** | **24.42** | **25.65** | **22.86** | **152.1 ms** |
 
-### Full Held-Out Test Sets
+### Full Held-Out Test Sets (All 2,418 Clips, v6 Muon QAT vs. v5 AdamW)
 
-- **FLEURS `pt_br` test (all 909 clips, 3.15h):** **19.01% WER**, **7.94% CER**, **0.0454 RTF** (~22× real-time, `p50 = 528.4 ms`), **100% (20/20)** automatic `pt` language detection.
-- **Common Voice 17 `pt` test (all 300 clips):** **22.49% WER**, **8.38% CER**, **0.0359 RTF** (~28× real-time, `p50 = 162.9 ms`).
+- **FLEURS `pt_br` Clean (all 909 clips, 3.15h):** **18.54% WER** (vs `19.01%` v5), **7.79% CER**, **0.0454 RTF** (~22× real-time, `p50 = 532.8 ms`).
+- **Common Voice 17 `pt` Clean (all 300 clips):** **22.33% WER** (vs `22.49%` v5), **8.39% CER**, **0.0362 RTF** (~28× real-time, `p50 = 164.3 ms`).
+- **FLEURS `pt_br` Speaker-Sim (all 909 clips):** **23.39% WER** (vs `23.93%` v5, `-0.54 pp`).
+- **Common Voice 17 `pt` Speaker-Sim (all 300 clips):** **28.79% WER** (vs `29.15%` v5, `-0.36 pp`).
+- **Full 4-Benchmark Mean (2,418 clips):** **23.26% WER** (vs `23.65%` v5, `-0.39 pp` — 4/4 sweep!).
 
 ## Quick Usage
 
@@ -94,8 +97,8 @@ result = cactus.transcribe("audio.wav", weights=weights, language="pt")
 print(result["text"])
 ```
 
-- **File:** `whistle-ptbr.cact` (`29,468,063` bytes)
-- **SHA-256:** `0FA497E16A82ED80E6D9DB7C2E5A508C88FC887CC4B615A78BDE2C579EB77092`
+- **File:** `whistle-ptbr.cact` (`29,468,063` bytes — **v6 Hybrid Muon QAT**)
+- **SHA-256:** `4F301165A62DE1EAECE2CFC809723BE683C29BF949C7C1F90159C3E5328A1DDE`
 
 ## Training Summary
 
@@ -105,7 +108,8 @@ print(result["text"])
   - **Stage 1–2 (`v2 → v3`, 138h):** Full-model Portuguese adaptation + 100% cased/punctuated polish (`24.82%` FLEURS / `27.70%` CV17).
   - **Stage 3 (`v4`, 388h, 2 epochs):** Added 260h `YODAS-Granary ast/` + 45h `BRSpeech` + GPU SpecAugment + speaker/reverb/EQ/colored-noise/speed augmentation + label smoothing `0.05` + CPU-RAM EMA (`19.86%` FLEURS / `21.60%` CV17 / `24.97%` speaker-sim FLEURS).
   - **Stage 4 (`v5`, 588h, 1 epoch):** Added +200h fresh `YODAS-Granary ast/` (460h total) + unsmoothed (`0.0`) balanced cooldown (`18.34%` FLEURS / `24.42%` speaker-sim FLEURS).
-  - **Final (`v5_soup`):** `0.35 × v4 + 0.65 × v5` linear Model Soup (`19.01%` full 909-clip FLEURS, `22.49%` full 300-clip CV17, `22.86%` 4-bench mean).
+  - **Stage 5 (`v5_soup`):** `0.35 × v4 + 0.65 × v5` linear Model Soup (`19.01%` full 909-clip FLEURS, `22.49%` full 300-clip CV17, `23.65%` full 2,418-clip 4-bench mean).
+  - **Stage 6 (`v6_muon_qat`, current release):** 2,800 steps of **Hybrid Muon CQ W4A8 QAT** (5-step Newton-Schulz orthogonalized updates on all 30.4M hidden 2D/3D kernels + AdamW on embeddings/Engram/1D + CPU EMA `0.998`), pushing validation loss `0.3669 → 0.3534` and sweeping v5 4-for-4 (**`18.54%` FLEURS**, **`22.33%` CV17**, **`23.26%` full 4-bench mean**). See [github.com/marcelolx/math-for-llms](https://github.com/marcelolx/math-for-llms).
 - **Hardware:** Single NVIDIA GeForce GTX 1650 (4 GB VRAM).
 - **Scope note:** Dedicated Brazilian Portuguese fine-tune; original 7 European languages (`en, de, fr, es, it, nl, pl`) were not retained by design.
 
