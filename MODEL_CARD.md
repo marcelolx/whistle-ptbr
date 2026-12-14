@@ -67,7 +67,7 @@ Trained exclusively on **~622 hours of commercial-safe, permissively licensed Po
 
 ### Subset Head-to-Head vs. Whisper Baselines (150 Clean / 100 Speaker-Sim Clips per Dataset)
 
-*Subset protocol used to compare `v5_soup` against Whisper CPU baselines; see the Full 2,418-Clip Unified table below for the current `v6_muon_qat` release.*
+*Subset protocol used to compare `v5_soup` against Whisper CPU baselines; see the Full 2,418-Clip Unified table below for the current `v7_muon_full` release.*
 
 | Model | Size (MiB) | Clean FLEURS (150) WER % | Clean CV17 (150) WER % | Speaker-Sim FLEURS (100) WER % | Speaker-Sim CV17 (100) WER % | **Subset 4-Mean WER %** | CV17 p50 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -112,7 +112,7 @@ print(result["text"])
   - **Stage 4 (`v5`, 588h, 1 epoch):** Added +200h fresh `YODAS-Granary ast/` (460h total) + unsmoothed (`0.0`) balanced cooldown (`18.34%` FLEURS / `24.42%` speaker-sim FLEURS).
   - **Stage 5 (`v5_soup`):** `0.35 × v4 + 0.65 × v5` linear Model Soup (`19.01%` full 909-clip FLEURS, `22.49%` full 300-clip CV17, `23.65%` full 2,418-clip 4-bench mean).
   - **Stage 6 (`v6_muon_qat`):** 2,800 steps of **Hybrid Muon CQ W4A8 QAT** (5-step Newton-Schulz orthogonalized updates on all 30.4M hidden 2D/3D kernels + AdamW on embeddings/Engram/1D + CPU EMA `0.998/5`), cutting validation loss `0.3669 → 0.3534` (**3.4× larger drop** than a matched-protocol 2,800-step AdamW+EMA control at `0.3629`) and significantly improving FLEURS Clean (`18.54%`, `p = 0.0018`) and FLEURS Speaker-Sim (`23.39%`, `p = 0.0020`).
-  - **Stage 7 (`v7_muon_full`, current release):** 1 full 622h epoch (`8,527` steps, `lr_muon=9e-4`, `ema=0.9988/5` → ~87.1% new full-epoch Muon trajectory) of **Hybrid Muon CQ W4A8 QAT** from `v6_muon_qat`, cutting validation loss monotonically `0.3534 → 0.3315` and pushing FLEURS Clean down to **`17.33%`** (`-1.68 pp` vs `v5_soup`, **`p < 0.0001`**), FLEURS Speaker-Sim to **`22.04%`** (`-1.89 pp`, **`p < 0.0001`**), CV17 Clean to **`22.02%`**, and full 4-bench mean to **`22.63%`**. See [github.com/marcelolx/math-for-llms](https://github.com/marcelolx/math-for-llms).
+  - **Stage 7 (`v7_muon_full`, current release):** 1 full 622h epoch (`8,527` steps, `lr_muon=9e-4`, `ema=0.9988/5` → ~87.1% new full-epoch Muon trajectory) of **Hybrid Muon CQ W4A8 QAT** from `v6_muon_qat`, cutting validation loss `0.3534 → 0.3315` (after a `+0.0004` tick during LR re-warmup at step 850) and pushing FLEURS Clean down to **`17.33%`** (`-1.68 pp` vs `v5_soup`, **`p < 1e-4`**), FLEURS Speaker-Sim to **`22.04%`** (`-1.89 pp`, **`p < 1e-4`**), CV17 Clean to **`22.02%`**, and full 4-bench mean to **`22.63%`**. See [github.com/marcelolx/math-for-llms](https://github.com/marcelolx/math-for-llms).
 - **Hardware:** Single NVIDIA GeForce GTX 1650 (4 GB VRAM).
 - **Scope note:** Dedicated Brazilian Portuguese fine-tune; original 7 European languages (`en, de, fr, es, it, nl, pl`) were not retained by design.
 
