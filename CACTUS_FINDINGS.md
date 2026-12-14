@@ -1,6 +1,6 @@
 <!--
 Suggested GitHub Issue Title for cactus-compute/cactus:
-"Whistle & CQ4 findings: Hybrid Muon QAT (-0.49 pp FLEURS WER vs AdamW control, p=0.0018), single-stage Rudin-Shapiro D*H fix for plain-H DC clipping, and fixed-rate E8 lattice quantization"
+"Whistle & CQ4 findings: Hybrid Muon QAT (-1.68 pp FLEURS WER to 17.33%, p<0.0001), single-stage Rudin-Shapiro D*H fix for plain-H DC clipping, and fixed-rate E8 lattice quantization"
 -->
 
 # Whistle & CQ4 Engineering Findings: Hybrid Muon QAT, Single-Stage Rudin-Shapiro `D·H`, and Fixed-Rate $E_8$ Quantization
@@ -21,16 +21,23 @@ Starting from the exact same `v5_soup` checkpoint (`val_loss = 0.3669`), we ran 
 
 | Model (`28.10 MiB` `.cact`, RTF `0.049`) | Val Loss (EMA) | FLEURS Clean (909 clips / 346 sents) | CV17 Clean (300 clips) | FLEURS Speaker-Sim (909) | CV17 Speaker-Sim (300) | 4-Bench Mean |
 |---|---:|---:|---:|---:|---:|---:|
-| `v5_soup` (baseline) | `0.3669` | `19.01%` | `22.49%` | `23.93%` | `29.15%` | `23.65%` |
+| `v5_soup` (AdamW Model Soup baseline) | `0.3669` | `19.01%` | `22.49%` | `23.93%` | `29.15%` | `23.65%` |
 | `v6_adamw_ctrl` (+2,800 steps AdamW+EMA) | `0.3629` (`-0.0040`) | `19.03%` (`+0.01 pp, p=0.914`) | `22.70%` | `24.00%` | `29.15%` | `23.72%` |
-| **`v6_muon_qat` (+2,800 steps Hybrid Muon+EMA)** | **`0.3534`** (**`-0.0136`**, **3.4×**) | **`18.54%`** (**`-0.49 pp`** vs AdamW) | **`22.33%`** (`-0.36 pp`) | **`23.39%`** (**`-0.61 pp`** vs AdamW) | **`28.79%`** (`-0.36 pp`) | **`23.26%`** |
+| `v6_muon_qat` (+2,800 steps Hybrid Muon+EMA) | `0.3534` (`-0.0136`, **3.4×**) | `18.54%` (`-0.49 pp` vs AdamW) | `22.33%` (`-0.36 pp`) | `23.39%` (`-0.61 pp` vs AdamW) | **`28.79%`** (`-0.36 pp`) | `23.26%` |
+| **`v7_muon_full` (+1 full 622h epoch Hybrid Muon\*)** | **`0.3315`** (**`-0.0354`**) | **`17.33%`** (**`-1.68 pp`** vs `v5_soup`) | **`22.02%`** (`-0.47 pp`) | **`22.04%`** (**`-1.89 pp`** vs `v5_soup`) | `29.15%` (`0.00 pp`) | **`22.63%`** (**`-1.02 pp`**) |
+
+*\*Note on `v7_muon_full`:* Full 1-epoch (`8,527` steps, `lr_muon=9e-4`, `ema=0.9988/5` → ~12.9% `v6` / ~87.1% new full-epoch Muon trajectory) continuation from `v6_muon_qat` without an 8,527-step AdamW counterpart (only the 2,800-step `v6_adamw_ctrl` matched control was run).
 
 **Cluster-level paired bootstrap 95% CIs (10,000 resamples; FLEURS clustered by 346 unique reference sentences):**
-- **`v6_adamw_ctrl` vs `v5_soup`:** `+0.01 pp`, 95% CI `[-0.20, +0.23]`, `p = 0.914` (null effect — extra QAT + EMA alone does not explain the gain).
-- **`v6_muon_qat` vs `v6_adamw_ctrl`:**
+- **`v6_adamw_ctrl` vs `v5_soup` (2,800-step matched control):** `+0.01 pp`, 95% CI `[-0.20, +0.23]`, `p = 0.914` (null effect — extra QAT + EMA alone does not explain the gain).
+- **`v6_muon_qat` vs `v6_adamw_ctrl` (2,800-step matched control):**
   - **FLEURS Clean:** **`-0.49 pp`**, 95% CI **`[-0.80, -0.17]`**, **`p = 0.0018`** (statistically significant)
   - **FLEURS Speaker-Sim:** **`-0.61 pp`**, 95% CI **`[-0.98, -0.25]`**, **`p = 0.0020`** (statistically significant)
   - **CV17 Clean / Speaker-Sim:** `-0.36 pp` (95% CI `[-1.53, +0.83]`, `p = 0.579` — directionally positive, within 300-clip noise).
+- **`v7_muon_full` vs `v6_muon_qat` (and vs `v5_soup`) — 0 of 10,000 resamples crossed zero on FLEURS:**
+  - **FLEURS Clean:** **`18.54% → 17.33%`** (`-1.21 pp`, CI `[-1.54, -0.88]`, **`p < 0.0001`**; **`-1.68 pp`** vs `v5_soup`, CI `[-2.12, -1.25]`, **`p < 0.0001`**)
+  - **FLEURS Speaker-Sim:** **`23.39% → 22.04%`** (`-1.35 pp`, CI `[-1.72, -0.98]`, **`p < 0.0001`**; **`-1.89 pp`** vs `v5_soup`, CI `[-2.34, -1.45]`, **`p < 0.0001`**)
+  - **CV17 Clean:** `22.33% → 22.02%` (`-0.31 pp`, CI `[-1.75, +1.15]`, ns); **CV17 Speaker-Sim:** `28.79% → 29.15%` (`+0.36 pp`, ns).
 
 This mirrors our controlled 12.6M Micro-LM ablations (WikiText-103, full 282k val split, 3 seeds), where **Muon + QK-Norm** (`43.52 ± 0.24 PPL`) beat the strongest AdamW in our 3-LR × branch-scale sweep (`lr=3e-3` + QK-Norm + GPT-2 `1/√(2L)` residual scaling: `55.64 ± 3.21 PPL`) by **−21.8%** with 13× lower seed variance.
 
