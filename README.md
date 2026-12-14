@@ -6,9 +6,9 @@
 A dedicated **Brazilian Portuguese (`pt-BR`)** on-device speech-to-text model built on [Cactus Compute's Whistle](https://cactuscompute.com/blog/whistle) (`55.4M` parameters, `CQ W4A8` quantized, **`28.10 MiB`** `.cact` binary).
 
 Trained end-to-end on a single **4 GB NVIDIA GTX 1650** using exclusively **commercial-safe, ungated datasets** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT), `whistle-ptbr.cact` (**v6 Hybrid Muon QAT**):
-- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set — **2.86 WER points better than official Cactus Whistle's 7-language FLEURS average (`21.4%`)**, improving `-0.47 pp` over our v5 AdamW Model Soup (`19.01%`) with **zero extra bytes or latency**.
-- Achieves **`22.33% WER`** on the full 300-clip `CommonVoice 17 pt` test set (`28×` real-time on CPU, `164 ms` p50), and sweeps our v5 AdamW champion **4-for-4 across all 2,418 clean + speaker-playback clips** (`23.26%` vs `23.65%` full 4-bench mean).
-- **Beats `faster-whisper-base` (`138.5 MiB`)** on average across clean + speaker-playback benchmarks while being **4.9× smaller** and running **22–28× real-time on CPU**.
+- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set (346 unique sentences) — improving **`-0.47 pp`** over `v5_soup` (`19.01%`, paired cluster-bootstrap `p = 0.0044`) and **`-0.49 pp`** over a 100% matched 2,800-step **AdamW+EMA continuation control** (`19.03%`, 95% CI `[-0.80, -0.17]`, **`p = 0.0018`**) with **zero extra bytes or latency**.
+- Achieves **`22.33% WER`** on the full 300-clip `CommonVoice 17 pt` test set (`-0.36 pp` vs AdamW control, within 300-clip noise), **`23.39%`** on FLEURS Speaker-Sim (`-0.61 pp` vs AdamW control, **`p = 0.0020`**), and **`23.26%`** full 4-benchmark mean across all 2,418 clips (vs `23.65%` `v5_soup` and `23.72%` AdamW control).
+- **Beats `faster-whisper-base` (`138.5 MiB`)** on average across clean + speaker-playback benchmarks while being **4.9× smaller** and running **~20–28× real-time on CPU**.
 
 ---
 
@@ -49,11 +49,11 @@ Open `http://127.0.0.1:8765` in your browser to record live from your microphone
 
 ## Benchmarks (CPU Inference, Greedy Decoding)
 
-### Clean & Speaker-Playback Head-to-Head Comparison
+### Subset Progression & Whisper Comparison (150 Clean / 100 Speaker-Sim Clips per Dataset)
 
-*Speaker-Sim degrades test clips deterministically with simulated laptop-speaker bandpass EQ, room reverberation, and colored ambient room noise (~16–22 dB SNR) to measure real-world noisy/far-field performance.*
+*Note: This progression table uses the fast 150/100-clip subset protocol (`v1 → v5_soup`) for quick comparison against Whisper baselines. See the **Full 2,418-Clip Unified Evaluation** table directly below for the current `v6_muon_qat` release and matched AdamW+EMA control.*
 
-| Model | Size (MiB) | Clean FLEURS (150) WER % | Clean CV17 (150) WER % | Speaker-Sim FLEURS (100) WER % | Speaker-Sim CV17 (100) WER % | **4-Bench Mean WER %** | CV17 p50 |
+| Model | Size (MiB) | Clean FLEURS (150) WER % | Clean CV17 (150) WER % | Speaker-Sim FLEURS (100) WER % | Speaker-Sim CV17 (100) WER % | **Subset 4-Mean WER %** | CV17 p50 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `whistle-base` (`es` zero-shot) | 16.90 | 97.63 | 92.73 | — | — | — | 290.5 ms |
 | `faster-whisper-tiny-int8` | 72.04 | 25.21 | 40.86 | 35.99 | 51.60 | 38.42 | 367.8 ms |
@@ -63,16 +63,19 @@ Open `http://127.0.0.1:8765` in your browser to record live from your microphone
 | `whistle-ptbr-v3` (Clean stage-2, 138h) | 28.10 | 24.82 | 27.70 | 32.26 | 32.52 | 29.33 | 178.1 ms |
 | `whistle-ptbr-v4` (Parakeet aug, 388h) | 28.10 | 19.86 | **21.60** | 24.97 | **25.65** | 23.02 | 151.7 ms |
 | `whistle-ptbr-v5` (Cooldown, 588h) | 28.10 | 18.34 | 22.57 | **24.42** | 27.33 | 23.17 | 153.5 ms |
-| **`whistle-ptbr.cact` (`v5_soup`, final)** | **28.10** | **18.90** | **22.46** | **24.42** | **25.65** | **22.86** | **152.1 ms** |
+| `whistle-ptbr` (`v5_soup`, prior release) | 28.10 | 18.90 | 22.46 | 24.42 | 25.65 | 22.86 | 152.1 ms |
 
-### Full Held-Out Test Sets — All 2,418 Clips (`whistle-ptbr.cact` v6 Muon QAT vs. v5 AdamW Soup, CPU)
+### Full Held-Out Test Sets — Unified Native Cactus CPU Eval (All 2,418 Clips, Current `v6_muon_qat` Release)
 
-| Model (`28.10 MiB` W4A8 `.cact`) | FLEURS Clean (909) | CV17 Clean (300) | FLEURS Spk-Sim (909) | CV17 Spk-Sim (300) | **4-Bench Mean (2,418)** | FLEURS RTF / p50 | CV17 RTF / p50 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `v5_soup` (AdamW Model Soup) | 19.01% (`7.94%` CER) | 22.49% (`8.38%` CER) | 23.93% (`10.37%` CER) | 29.15% (`11.76%` CER) | 23.65% | `0.0500` / 580.7 ms | `0.0396` / 180.7 ms |
-| **`v6_muon_qat` (Hybrid Muon QAT, latest)** | **18.54%** (`7.79%` CER) | **22.33%** (`8.39%` CER) | **23.39%** (`10.16%` CER) | **28.79%** (`11.69%` CER) | **23.26%** (**-0.39 pp**) | **`0.0454`** / 532.8 ms | **`0.0362`** / 164.3 ms |
+*All three `28.10 MiB` `.cact` binaries were benchmarked back-to-back in a single `cactus.transcribe()` CPU run (`RTF = 0.049`, `p50 = 576 ms` on FLEURS). Both `v6_adamw_ctrl` and `v6_muon_qat` ran 2,800 identical CQ W4A8 QAT steps from `v5_soup` with CPU EMA (`0.998` every 5 steps → ~32.6% `v5_soup` weight + ~67.4% trajectory average). Speaker-Sim sets are acoustic transforms of the same 2 test datasets.*
 
-*See [github.com/marcelolx/math-for-llms](https://github.com/marcelolx/math-for-llms) for the full Hybrid Muon + Quantization Geometry research study behind v6.*
+| Model (`28.10 MiB` W4A8 `.cact`) | FLEURS Clean (909 / 346 sents) | CV17 Clean (300) | FLEURS Spk-Sim (909) | CV17 Spk-Sim (300) | **4-Bench Mean (2,418)** | Val Loss (EMA) |
+|---|---:|---:|---:|---:|---:|---:|
+| `v5_soup` (AdamW Model Soup) | 19.01% (`7.94%` CER) | 22.49% (`8.38%` CER) | 23.93% (`10.37%` CER) | 29.15% (`11.76%` CER) | 23.65% | `0.3669` |
+| `v6_adamw_ctrl` (+2,800 steps AdamW+EMA control) | 19.03% (`+0.01 pp, p=0.914`) | 22.70% (`+0.21 pp`) | 24.00% (`+0.07 pp`) | 29.15% (`0.00 pp`) | 23.72% | `0.3629` |
+| **`whistle-ptbr.cact` (`v6_muon_qat`, current)** | **18.54%** (`7.79%` CER, **`p=0.0018`** vs AdamW) | **22.33%** (`8.39%` CER, ns) | **23.39%** (`10.16%` CER, **`p=0.0020`** vs AdamW) | **28.79%** (`11.69%` CER, ns) | **23.26%** (**-0.39 pp**) | **`0.3534`** |
+
+*Paired cluster-bootstrap 95% CIs (10,000 resamples, FLEURS clustered by 346 unique sentences): `v6_muon_qat` vs `v6_adamw_ctrl` = `[-0.80, -0.17]` pp on FLEURS Clean (`p = 0.0018`) and `[-0.98, -0.25]` pp on FLEURS Speaker-Sim (`p = 0.0020`). Full report & scripts: [github.com/marcelolx/math-for-llms](https://github.com/marcelolx/math-for-llms).*
 
 ---
 

@@ -60,27 +60,29 @@ model-index:
 - **Full training code, benchmarks & replication guide:** [github.com/marcelolx/whistle-ptbr](https://github.com/marcelolx/whistle-ptbr)
 
 Trained exclusively on **~622 hours of commercial-safe, permissively licensed Portuguese speech** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT) with SpecAugment, simulated room reverb, speaker/mic EQ, colored ambient noise, CPU-RAM EMA, linear Model Soup (`v5_soup`), and **Hybrid Muon CQ W4A8 QAT (`v6_muon_qat`)**, it:
-- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set (**2.86 pts better** than official Whistle's 7-language FLEURS average of `21.4%`, and **-0.47 pp** better than our v5 AdamW checkpoint at identical `28.10 MiB` size).
-- Sweeps our previous v5 AdamW champion **4-for-4 across all 2,418 full clean + speaker-playback clips** (`23.26%` vs `23.65%` 4-bench mean) while being **4.9× smaller than `faster-whisper-base` (`138.5 MiB`)** and running at **22–28× real-time on CPU**.
+- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set (346 unique sentences) — improving **`-0.47 pp`** over `v5_soup` (`19.01%`, paired cluster-bootstrap `p = 0.0044`) and **`-0.49 pp`** over a matched 2,800-step **AdamW+EMA continuation control** (`19.03%`, 95% CI `[-0.80, -0.17]`, **`p = 0.0018`**) at identical `28.10 MiB` size.
+- Improves across both clean and speaker-playback benchmarks (`23.26%` full 2,418-clip 4-bench mean vs `23.65%` `v5_soup` and `23.72%` AdamW+EMA control; CV17 Clean `22.33%`, within 300-clip noise) while being **4.9× smaller than `faster-whisper-base` (`138.5 MiB`)** and running at **~20–28× real-time on CPU**.
 
 ## Benchmarks (CPU, Greedy Decoding)
 
-### Clean & Speaker-Playback Head-to-Head Comparison
+### Subset Head-to-Head vs. Whisper Baselines (150 Clean / 100 Speaker-Sim Clips per Dataset)
 
-| Model | Size (MiB) | Clean FLEURS (150) WER % | Clean CV17 (150) WER % | Speaker-Sim FLEURS (100) WER % | Speaker-Sim CV17 (100) WER % | **4-Bench Mean WER %** | CV17 p50 |
+*Subset protocol used to compare `v5_soup` against Whisper CPU baselines; see the Full 2,418-Clip Unified table below for the current `v6_muon_qat` release.*
+
+| Model | Size (MiB) | Clean FLEURS (150) WER % | Clean CV17 (150) WER % | Speaker-Sim FLEURS (100) WER % | Speaker-Sim CV17 (100) WER % | **Subset 4-Mean WER %** | CV17 p50 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `Cactus-Compute/whistle` (zero-shot `es`) | 16.90 | 97.63 | 92.73 | — | — | — | 290.5 ms |
 | `faster-whisper-tiny` (int8 CPU) | 72.04 | 25.21 | 40.86 | 35.99 | 51.60 | 38.42 | 367.8 ms |
 | `faster-whisper-base` (int8 CPU) | 138.49 | **16.65** | 30.37 | **22.50** | 35.73 | 26.31 | 674.8 ms |
-| **`whistle-ptbr.cact` (this model)** | **28.10** | **18.90** | **22.46** | **24.42** | **25.65** | **22.86** | **152.1 ms** |
+| `whistle-ptbr` (`v5_soup`, prior release) | 28.10 | 18.90 | 22.46 | 24.42 | 25.65 | 22.86 | 152.1 ms |
 
-### Full Held-Out Test Sets (All 2,418 Clips, v6 Muon QAT vs. v5 AdamW)
+### Full Held-Out Test Sets — Unified Native Cactus CPU Eval (All 2,418 Clips, Current `v6_muon_qat` Release)
 
-- **FLEURS `pt_br` Clean (all 909 clips, 3.15h):** **18.54% WER** (vs `19.01%` v5), **7.79% CER**, **0.0454 RTF** (~22× real-time, `p50 = 532.8 ms`).
-- **Common Voice 17 `pt` Clean (all 300 clips):** **22.33% WER** (vs `22.49%` v5), **8.39% CER**, **0.0362 RTF** (~28× real-time, `p50 = 164.3 ms`).
-- **FLEURS `pt_br` Speaker-Sim (all 909 clips):** **23.39% WER** (vs `23.93%` v5, `-0.54 pp`).
-- **Common Voice 17 `pt` Speaker-Sim (all 300 clips):** **28.79% WER** (vs `29.15%` v5, `-0.36 pp`).
-- **Full 4-Benchmark Mean (2,418 clips):** **23.26% WER** (vs `23.65%` v5, `-0.39 pp` — 4/4 sweep!).
+- **FLEURS `pt_br` Clean (all 909 clips / 346 unique sentences):** **18.54% WER** (vs `19.01%` `v5_soup`, `19.03%` matched AdamW+EMA control; **`-0.49 pp`, 95% CI `[-0.80, -0.17]`, `p = 0.0018`**), **7.79% CER**, **0.0491 RTF** (`p50 = 576.5 ms`).
+- **Common Voice 17 `pt` Clean (all 300 clips):** **22.33% WER** (vs `22.49%` `v5_soup`, `22.70%` AdamW+EMA control; `-0.36 pp`, `p = 0.579` within 300-clip noise), **8.39% CER**.
+- **FLEURS `pt_br` Speaker-Sim (all 909 clips):** **23.39% WER** (vs `23.93%` `v5_soup`, `24.00%` AdamW+EMA control; **`-0.61 pp`, 95% CI `[-0.98, -0.25]`, `p = 0.0020`**).
+- **Common Voice 17 `pt` Speaker-Sim (all 300 clips):** **28.79% WER** (vs `29.15%` `v5_soup`, `29.15%` AdamW+EMA control; `-0.36 pp`, `p = 0.600` ns).
+- **Full 4-Benchmark Mean (2,418 clips across 2 independent test sets × 2 acoustic conditions):** **23.26% WER** (vs `23.65%` `v5_soup` and `23.72%` matched AdamW+EMA control).
 
 ## Quick Usage
 
@@ -109,7 +111,7 @@ print(result["text"])
   - **Stage 3 (`v4`, 388h, 2 epochs):** Added 260h `YODAS-Granary ast/` + 45h `BRSpeech` + GPU SpecAugment + speaker/reverb/EQ/colored-noise/speed augmentation + label smoothing `0.05` + CPU-RAM EMA (`19.86%` FLEURS / `21.60%` CV17 / `24.97%` speaker-sim FLEURS).
   - **Stage 4 (`v5`, 588h, 1 epoch):** Added +200h fresh `YODAS-Granary ast/` (460h total) + unsmoothed (`0.0`) balanced cooldown (`18.34%` FLEURS / `24.42%` speaker-sim FLEURS).
   - **Stage 5 (`v5_soup`):** `0.35 × v4 + 0.65 × v5` linear Model Soup (`19.01%` full 909-clip FLEURS, `22.49%` full 300-clip CV17, `23.65%` full 2,418-clip 4-bench mean).
-  - **Stage 6 (`v6_muon_qat`, current release):** 2,800 steps of **Hybrid Muon CQ W4A8 QAT** (5-step Newton-Schulz orthogonalized updates on all 30.4M hidden 2D/3D kernels + AdamW on embeddings/Engram/1D + CPU EMA `0.998`), pushing validation loss `0.3669 → 0.3534` and sweeping v5 4-for-4 (**`18.54%` FLEURS**, **`22.33%` CV17**, **`23.26%` full 4-bench mean**). See [github.com/marcelolx/math-for-llms](https://github.com/marcelolx/math-for-llms).
+  - **Stage 6 (`v6_muon_qat`, current release):** 2,800 steps of **Hybrid Muon CQ W4A8 QAT** (5-step Newton-Schulz orthogonalized updates on all 30.4M hidden 2D/3D kernels + AdamW on embeddings/Engram/1D + CPU EMA `0.998` every 5 steps, retaining ~32.6% `v5_soup` weight + ~67.4% Muon trajectory), cutting validation loss `0.3669 → 0.3534` (**3.4× larger drop** than a matched 2,800-step AdamW+EMA control at `0.3629`) and significantly improving FLEURS Clean (**`18.54%`**, `p = 0.0018`) and FLEURS Speaker-Sim (**`23.39%`**, `p = 0.0020`). See [github.com/marcelolx/math-for-llms](https://github.com/marcelolx/math-for-llms).
 - **Hardware:** Single NVIDIA GeForce GTX 1650 (4 GB VRAM).
 - **Scope note:** Dedicated Brazilian Portuguese fine-tune; original 7 European languages (`en, de, fr, es, it, nl, pl`) were not retained by design.
 

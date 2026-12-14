@@ -1,8 +1,10 @@
 """Hybrid Muon optimizer (5-step Newton-Schulz spectral orthogonalization for 2D/3D
 hidden kernels + decoupled AdamW for embeddings, Engram tables, norms, and biases).
 
-Used to train Whistle PT-BR v6 (`18.54%` full 909-clip FLEURS WER, beating v5_soup
-4-for-4 across all 2,418 clean + speaker-sim clips with zero `.cact` runtime overhead).
+Prior art: Muon (Jordan et al., 2024). Uses Keller Jordan's `max(1, m/n)**0.5`
+aspect-ratio scaling with decoupled weight decay (`1 - lr * wd`). Used to train
+Whistle PT-BR v6 (`18.54%` full 909-clip FLEURS WER vs `19.03%` matched AdamW+EMA
+control, cluster-bootstrap `p = 0.0018`, with zero `.cact` runtime overhead).
 """
 
 from __future__ import annotations
