@@ -13,11 +13,11 @@ Everything below went through an independent skeptical code & math audit, with m
 
 ## 1. Training-Only Win (Zero `.cact` Format Changes): Hybrid Muon CQ W4A8 QAT
 
-Applying **Hybrid Muon** (Jordan et al., 2024 — 5-step Newton-Schulz orthogonalized updates on Whistle's 30.4M 2D/3D hidden kernels + AdamW on embeddings, Engram tables, norms, and biases) directly inside CQ W4A8 QAT significantly outperforms an identical AdamW continuation with **zero change to `.cact` size (`28.10 MiB`) or CPU latency (`RTF 0.049`)**.
+Applying **Hybrid Muon** (Jordan et al., 2024 — 5-step Newton-Schulz orthogonalized updates on Whistle's 30.4M 2D/3D hidden kernels + AdamW on embeddings, Engram tables, norms, and biases) directly inside CQ W4A8 QAT significantly outperforms an AdamW+EMA continuation control (matched data, schedule, EMA, and selection) with **zero change to `.cact` size (`28.10 MiB`) or CPU latency (`RTF 0.049`)**.
 
 ### Controlled 2,800-Step Continuation from `v5_soup` (Unified Native `cactus.transcribe()` CPU Eval)
 
-Starting from the exact same `v5_soup` checkpoint (`val_loss = 0.3669`), we ran 2,800 identical CQ W4A8 QAT steps (`train_v4.jsonl`, `seed=1337`, `parakeet_cool` + SpecAugment, cosine LR, CPU EMA `0.998` every 5 steps — so **both** models retain `0.998^560 ≈ 32.6%` `v5_soup` weight + `67.4%` trajectory average) and benchmarked all three `.cact` binaries back-to-back in a single Cactus CPU run:
+Starting from the exact same `v5_soup` checkpoint (`val_loss = 0.3669`), we ran 2,800 CQ W4A8 QAT steps with matched data, schedule, EMA, and selection (`train_v4.jsonl`, `seed=1337`, `parakeet_cool` + SpecAugment, cosine LR, CPU EMA `0.998` every 5 steps — so **both** models retain `0.998^560 ≈ 32.6%` `v5_soup` weight + `67.4%` trajectory average; note the AdamW control used a single untuned `lr=3.5e-5` and `betas=(0.9, 0.98)` vs `(0.9, 0.95)` in HybridMuon's AdamW subgroup) and benchmarked all three `.cact` binaries back-to-back in a single Cactus CPU run:
 
 | Model (`28.10 MiB` `.cact`, RTF `0.049`) | Val Loss (EMA) | FLEURS Clean (909 clips / 346 sents) | CV17 Clean (300 clips) | FLEURS Speaker-Sim (909) | CV17 Speaker-Sim (300) | 4-Bench Mean |
 |---|---:|---:|---:|---:|---:|---:|
@@ -32,7 +32,7 @@ Starting from the exact same `v5_soup` checkpoint (`val_loss = 0.3669`), we ran 
   - **FLEURS Speaker-Sim:** **`-0.61 pp`**, 95% CI **`[-0.98, -0.25]`**, **`p = 0.0020`** (statistically significant)
   - **CV17 Clean / Speaker-Sim:** `-0.36 pp` (95% CI `[-1.53, +0.83]`, `p = 0.579` — directionally positive, within 300-clip noise).
 
-This mirrors our controlled 12.6M Micro-LM ablations (WikiText-103, full 282k val split, 3 seeds), where **Muon + QK-Norm** (`43.52 ± 0.24 PPL`) beat our strongest tuned AdamW (`lr=3e-3` + QK-Norm + GPT-2 `1/√(2L)` residual scaling: `55.64 ± 3.21 PPL`) by **−21.8%** with 13× lower seed variance.
+This mirrors our controlled 12.6M Micro-LM ablations (WikiText-103, full 282k val split, 3 seeds), where **Muon + QK-Norm** (`43.52 ± 0.24 PPL`) beat the strongest AdamW in our 3-LR × branch-scale sweep (`lr=3e-3` + QK-Norm + GPT-2 `1/√(2L)` residual scaling: `55.64 ± 3.21 PPL`) by **−21.8%** with 13× lower seed variance.
 
 **Actionable suggestion for Cactus:** Hybrid Muon is a drop-in optimizer change (`src/whistle_ptbr/muon.py` / `src/math_for_llms/optimizers.py`) that requires zero kernel or format changes and can be tested directly in Cactus's JAX/Flax pretraining/fine-tuning stack.
 
@@ -42,7 +42,7 @@ This mirrors our controlled 12.6M Micro-LM ablations (WikiText-103, full 282k va
 
 Plain Sylvester Hadamard $H_{128}$ (used in CQ4) has a real failure mode whenever quantized weight groups develop a non-zero group mean / DC component (common in tied embeddings/LM heads and in models paired with identity-initialized `HadamardMLP` + SiLU, which inject a positive-mean DC direction into the residual stream). Sylvester $H_{128}$ maps the DC vector $\mathbf{1}$ onto a **single coefficient** (`1.0`), which is clipped to `0.2415` by 16-level Gaussian Lloyd-Max (`2.7326 / √128`), causing a correlated error across rows.
 
-- **Synthetic DC+1.0 stress test (`4096 × 128`):** Plain `H_128` collapses to **`6.48 dB`**, whereas single-stage Rudin-Shapiro **`RS1 = diag(s_RS) @ H_128`** recovers **`20.60 dB`** (beating single-stage random signs `20.23 dB` and 2-stage `R2` `20.28 dB`).
+- **Synthetic DC+1.0 stress test (`2048 × 128`):** Plain `H_128` collapses to **`6.48 dB`**, whereas single-stage Rudin-Shapiro **`RS1 = diag(s_RS) @ H_128`** recovers **`20.60 dB`** (beating single-stage random signs `20.23 dB` and 2-stage `R2` `20.28 dB`).
 - **3-seed `5.57M` `WhistleHadamardMLP` + Muon (`FP32 = 55.92 ± 0.75 PPL`, full 282k val; Kronecker MLP factors unquantized, only `tok_emb` + attention quantized):**
   - **All quantized tensors:** Plain `H` = **`74.48 PPL`** (`+18.56`) → **Single-stage `RS1 = D·H`** = **`57.79 PPL`** (`+1.87`, eliminating **90.0%** of the collapse; matching/edging random signs `57.82` and 2-stage `R2` `57.82`).
   - **Per-tensor breakdown:** Quantizing `tok_emb_only` alone under plain `H` spikes to **`72.12 PPL`** (**87.3%** of the entire collapse!) vs **`56.72 PPL`** under `RS1 (D·H)`. Attention-only drops from `57.36 → 56.96`.
@@ -79,7 +79,7 @@ If Cactus explores sub-4-bit (3-bit / 2-bit) weight formats in the future, we be
 
 ## 4. Honest Negative Result Worth Sharing: 4-Lane mHC at Small Scale
 
-In our 12.6M Micro-LM testbed (3 seeds, full 282k val), once 4-lane symmetry is properly broken (`lane_divergence = 0.39–0.83`), **both** 4-lane Sinkhorn mHC (`44.54 ± 0.41` Muon; `84.89 ± 3.73` AdamW) and 4-lane Cayley $SO(4)$ (`45.03 ± 1.22` Muon; `114.56 ± 42.66` AdamW) underperformed simple 1-lane residuals (`43.52 ± 0.24` Muon; `55.64 ± 3.21` tuned AdamW) at ~35% lower training throughput. At Whistle's 55M scale / larger token budgets this trade-off may differ, so we are not suggesting removing mHC from Whistle — just sharing that at ~12M scale, multi-lane mixers were net negative compared to simple residual scaling + Muon.
+In our 12.6M Micro-LM testbed (3 seeds, full 282k val), once 4-lane symmetry is properly broken (`lane_divergence = 0.39–0.83`), **both** 4-lane Sinkhorn mHC (`44.54 ± 0.41` Muon; `84.89 ± 3.73` AdamW) and 4-lane Cayley $SO(4)$ (`45.03 ± 1.22` Muon; `114.56 ± 42.66` AdamW) underperformed their matched 1-lane controls (`43.52 ± 0.24` Muon; `64.21 ± 1.95` AdamW `0.5×` RMSNorm) at ~35% lower training throughput. At Whistle's 55M scale / larger token budgets this trade-off may differ, so we are not suggesting removing mHC from Whistle — just sharing that at ~12M scale, multi-lane mixers were net negative compared to simple residual scaling + Muon.
 
 ---
 

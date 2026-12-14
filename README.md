@@ -6,7 +6,7 @@
 A dedicated **Brazilian Portuguese (`pt-BR`)** on-device speech-to-text model built on [Cactus Compute's Whistle](https://cactuscompute.com/blog/whistle) (`55.4M` parameters, `CQ W4A8` quantized, **`28.10 MiB`** `.cact` binary).
 
 Trained end-to-end on a single **4 GB NVIDIA GTX 1650** using exclusively **commercial-safe, ungated datasets** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT), `whistle-ptbr.cact` (**v6 Hybrid Muon QAT**):
-- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set (346 unique sentences) — improving **`-0.47 pp`** over `v5_soup` (`19.01%`, paired cluster-bootstrap `p = 0.0044`) and **`-0.49 pp`** over a 100% matched 2,800-step **AdamW+EMA continuation control** (`19.03%`, 95% CI `[-0.80, -0.17]`, **`p = 0.0018`**) with **zero extra bytes or latency**.
+- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set (346 unique sentences) — improving **`-0.47 pp`** over `v5_soup` (`19.01%`, paired cluster-bootstrap `p = 0.0044`) and **`-0.49 pp`** over a 2,800-step **AdamW+EMA continuation control** (matched data, schedule, EMA, and selection; `19.03%`, 95% CI `[-0.80, -0.17]`, **`p = 0.0018`**) with **zero extra bytes or latency**.
 - Achieves **`22.33% WER`** on the full 300-clip `CommonVoice 17 pt` test set (`-0.36 pp` vs AdamW control, within 300-clip noise), **`23.39%`** on FLEURS Speaker-Sim (`-0.61 pp` vs AdamW control, **`p = 0.0020`**), and **`23.26%`** full 4-benchmark mean across all 2,418 clips (vs `23.65%` `v5_soup` and `23.72%` AdamW control).
 - **Beats `faster-whisper-base` (`138.5 MiB`)** on average across clean + speaker-playback benchmarks while being **4.9× smaller** and running **~20–28× real-time on CPU**.
 
@@ -67,7 +67,7 @@ Open `http://127.0.0.1:8765` in your browser to record live from your microphone
 
 ### Full Held-Out Test Sets — Unified Native Cactus CPU Eval (All 2,418 Clips, Current `v6_muon_qat` Release)
 
-*All three `28.10 MiB` `.cact` binaries were benchmarked back-to-back in a single `cactus.transcribe()` CPU run (`RTF = 0.049`, `p50 = 576 ms` on FLEURS). Both `v6_adamw_ctrl` and `v6_muon_qat` ran 2,800 identical CQ W4A8 QAT steps from `v5_soup` with CPU EMA (`0.998` every 5 steps → ~32.6% `v5_soup` weight + ~67.4% trajectory average). Speaker-Sim sets are acoustic transforms of the same 2 test datasets.*
+*All three `28.10 MiB` `.cact` binaries were benchmarked back-to-back in a single `cactus.transcribe()` CPU run (`RTF = 0.049`, `p50 = 576 ms` on FLEURS). Both `v6_adamw_ctrl` and `v6_muon_qat` ran 2,800 CQ W4A8 QAT steps from `v5_soup` with matched data, schedule, selection, and CPU EMA (`0.998` every 5 steps → ~32.6% `v5_soup` weight + ~67.4% trajectory average; note AdamW control used a single untuned `lr=3.5e-5` and `betas=(0.9, 0.98)` vs `(0.9, 0.95)` in HybridMuon's AdamW subgroup). Speaker-Sim sets are acoustic transforms of the same 2 test datasets.*
 
 | Model (`28.10 MiB` W4A8 `.cact`) | FLEURS Clean (909 / 346 sents) | CV17 Clean (300) | FLEURS Spk-Sim (909) | CV17 Spk-Sim (300) | **4-Bench Mean (2,418)** | Val Loss (EMA) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -226,13 +226,15 @@ whistle-ptbr/
 ├── pt_tokens.txt                  # 101 Portuguese tokens (+436 SentencePiece pieces)
 ├── SHA256SUMS.txt                 # Checksum for whistle-ptbr.cact
 ├── MODEL_CARD.md                  # Hugging Face model card
-├── UPSTREAM_ISSUE.md              # Draft issue for Cactus Compute upstream contribution
+├── CACTUS_FINDINGS.md             # Standalone Cactus Compute findings & issue draft
 ├── resume_v4.ps1 / resume_v5.ps1  # Power-loss-safe Windows launchers
-├── results/                       # JSON & Markdown benchmark logs (baseline, v1..v5_soup)
+├── results/                       # JSON & Markdown benchmark logs (v1..v6 paired bootstrap)
 └── src/whistle_ptbr/
     ├── whistle_torch.py           # Bit-exact PyTorch CUDA Whistle + CQ4-STE + SpecAugment
+    ├── muon.py                    # Hybrid Muon (5-step Newton-Schulz + decoupled AdamW)
+    ├── train_muon.py              # Hybrid Muon CQ W4A8 QAT trainer + CPU EMA + auto-resume
     ├── augment.py                 # Speaker EQ, room reverb, colored noise, speed perturbation
-    ├── train_cuda.py              # LoRA & Full-Model QAT trainer + CPU EMA + auto-resume
+    ├── train_cuda.py              # LoRA & Full-Model AdamW QAT trainer + CPU EMA + auto-resume
     ├── soup_export.py             # Linear Model Soup merger & native .cact exporter
     ├── prepare_data*.py           # Resumable, leak-free commercial-safe dataset builders
     ├── benchmark.py               # CPU benchmark harness (clean & --speaker-sim)

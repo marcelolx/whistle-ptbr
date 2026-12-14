@@ -1,0 +1,291 @@
+{
+  "models": {
+    "v5_soup": {
+      "cact": "C:\\Users\\marce\\projects\\explorations\\whistle-ptbr\\exports\\whistle-ptbr.cact",
+      "fleurs_clean": {
+        "model": "v5_soup",
+        "dataset": "fleurs_clean",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\whistle-ptbr\\exports\\whistle-ptbr.cact",
+        "n_clips": 909,
+        "n_unique_refs": 346,
+        "wer_pct": 19.01,
+        "cer_pct": 7.94,
+        "rtf": 0.0492,
+        "p50_ms": 576.4,
+        "size_mb": 28.1
+      },
+      "cv17_clean": {
+        "model": "v5_soup",
+        "dataset": "cv17_clean",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\whistle-ptbr\\exports\\whistle-ptbr.cact",
+        "n_clips": 300,
+        "n_unique_refs": 300,
+        "wer_pct": 22.49,
+        "cer_pct": 8.38,
+        "rtf": 0.0393,
+        "p50_ms": 176.6,
+        "size_mb": 28.1
+      },
+      "fleurs_spk": {
+        "model": "v5_soup",
+        "dataset": "fleurs_spk",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\whistle-ptbr\\exports\\whistle-ptbr.cact",
+        "n_clips": 909,
+        "n_unique_refs": 346,
+        "wer_pct": 23.93,
+        "cer_pct": 10.37,
+        "rtf": 0.0499,
+        "p50_ms": 585.0,
+        "size_mb": 28.1
+      },
+      "cv17_spk": {
+        "model": "v5_soup",
+        "dataset": "cv17_spk",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\whistle-ptbr\\exports\\whistle-ptbr.cact",
+        "n_clips": 300,
+        "n_unique_refs": 300,
+        "wer_pct": 29.15,
+        "cer_pct": 11.76,
+        "rtf": 0.0404,
+        "p50_ms": 184.5,
+        "size_mb": 28.1
+      },
+      "mean_4bench_wer": 23.65,
+      "mean_2clean_wer": 20.75
+    },
+    "v6_adamw_ctrl": {
+      "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_adamw_ctrl\\whistle-ptbr-v6_adamw_ctrl.cact",
+      "fleurs_clean": {
+        "model": "v6_adamw_ctrl",
+        "dataset": "fleurs_clean",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_adamw_ctrl\\whistle-ptbr-v6_adamw_ctrl.cact",
+        "n_clips": 909,
+        "n_unique_refs": 346,
+        "wer_pct": 19.03,
+        "cer_pct": 7.92,
+        "rtf": 0.049,
+        "p50_ms": 575.7,
+        "size_mb": 28.1
+      },
+      "cv17_clean": {
+        "model": "v6_adamw_ctrl",
+        "dataset": "cv17_clean",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_adamw_ctrl\\whistle-ptbr-v6_adamw_ctrl.cact",
+        "n_clips": 300,
+        "n_unique_refs": 300,
+        "wer_pct": 22.7,
+        "cer_pct": 8.61,
+        "rtf": 0.0393,
+        "p50_ms": 177.4,
+        "size_mb": 28.1
+      },
+      "fleurs_spk": {
+        "model": "v6_adamw_ctrl",
+        "dataset": "fleurs_spk",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_adamw_ctrl\\whistle-ptbr-v6_adamw_ctrl.cact",
+        "n_clips": 909,
+        "n_unique_refs": 346,
+        "wer_pct": 24.0,
+        "cer_pct": 10.4,
+        "rtf": 0.0513,
+        "p50_ms": 589.9,
+        "size_mb": 28.1
+      },
+      "cv17_spk": {
+        "model": "v6_adamw_ctrl",
+        "dataset": "cv17_spk",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_adamw_ctrl\\whistle-ptbr-v6_adamw_ctrl.cact",
+        "n_clips": 300,
+        "n_unique_refs": 300,
+        "wer_pct": 29.15,
+        "cer_pct": 12.0,
+        "rtf": 0.0398,
+        "p50_ms": 180.2,
+        "size_mb": 28.1
+      },
+      "mean_4bench_wer": 23.72,
+      "mean_2clean_wer": 20.87
+    },
+    "v6_muon_qat": {
+      "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_muon_qat\\whistle-ptbr-v6-muon.cact",
+      "fleurs_clean": {
+        "model": "v6_muon_qat",
+        "dataset": "fleurs_clean",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_muon_qat\\whistle-ptbr-v6-muon.cact",
+        "n_clips": 909,
+        "n_unique_refs": 346,
+        "wer_pct": 18.54,
+        "cer_pct": 7.79,
+        "rtf": 0.0491,
+        "p50_ms": 576.5,
+        "size_mb": 28.1
+      },
+      "cv17_clean": {
+        "model": "v6_muon_qat",
+        "dataset": "cv17_clean",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_muon_qat\\whistle-ptbr-v6-muon.cact",
+        "n_clips": 300,
+        "n_unique_refs": 300,
+        "wer_pct": 22.33,
+        "cer_pct": 8.39,
+        "rtf": 0.0392,
+        "p50_ms": 177.5,
+        "size_mb": 28.1
+      },
+      "fleurs_spk": {
+        "model": "v6_muon_qat",
+        "dataset": "fleurs_spk",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_muon_qat\\whistle-ptbr-v6-muon.cact",
+        "n_clips": 909,
+        "n_unique_refs": 346,
+        "wer_pct": 23.39,
+        "cer_pct": 10.16,
+        "rtf": 0.0459,
+        "p50_ms": 533.6,
+        "size_mb": 28.1
+      },
+      "cv17_spk": {
+        "model": "v6_muon_qat",
+        "dataset": "cv17_spk",
+        "cact": "C:\\Users\\marce\\projects\\explorations\\math-for-llms\\runs\\v6_muon_qat\\whistle-ptbr-v6-muon.cact",
+        "n_clips": 300,
+        "n_unique_refs": 300,
+        "wer_pct": 28.79,
+        "cer_pct": 11.69,
+        "rtf": 0.0366,
+        "p50_ms": 166.6,
+        "size_mb": 28.1
+      },
+      "mean_4bench_wer": 23.26,
+      "mean_2clean_wer": 20.43
+    }
+  },
+  "paired_bootstrap": {
+    "v6_adamw_ctrl_vs_v5_soup": {
+      "fleurs_clean": {
+        "n_clusters": 346,
+        "wer_a_pct": 19.01,
+        "wer_b_pct": 19.03,
+        "diff_b_minus_a_pp": 0.01,
+        "ci95_lo_pp": -0.2,
+        "ci95_hi_pp": 0.23,
+        "p_value_two_sided": 0.914,
+        "significant_at_0.05": false
+      },
+      "cv17_clean": {
+        "n_clusters": 300,
+        "wer_a_pct": 22.49,
+        "wer_b_pct": 22.7,
+        "diff_b_minus_a_pp": 0.21,
+        "ci95_lo_pp": -0.6,
+        "ci95_hi_pp": 1.04,
+        "p_value_two_sided": 0.6556,
+        "significant_at_0.05": false
+      },
+      "fleurs_spk": {
+        "n_clusters": 346,
+        "wer_a_pct": 23.93,
+        "wer_b_pct": 24.0,
+        "diff_b_minus_a_pp": 0.07,
+        "ci95_lo_pp": -0.17,
+        "ci95_hi_pp": 0.29,
+        "p_value_two_sided": 0.5794,
+        "significant_at_0.05": false
+      },
+      "cv17_spk": {
+        "n_clusters": 300,
+        "wer_a_pct": 29.15,
+        "wer_b_pct": 29.15,
+        "diff_b_minus_a_pp": 0.0,
+        "ci95_lo_pp": -0.89,
+        "ci95_hi_pp": 0.89,
+        "p_value_two_sided": 1.0,
+        "significant_at_0.05": false
+      }
+    },
+    "v6_muon_qat_vs_v5_soup": {
+      "fleurs_clean": {
+        "n_clusters": 346,
+        "wer_a_pct": 19.01,
+        "wer_b_pct": 18.54,
+        "diff_b_minus_a_pp": -0.47,
+        "ci95_lo_pp": -0.79,
+        "ci95_hi_pp": -0.14,
+        "p_value_two_sided": 0.0044,
+        "significant_at_0.05": true
+      },
+      "cv17_clean": {
+        "n_clusters": 300,
+        "wer_a_pct": 22.49,
+        "wer_b_pct": 22.33,
+        "diff_b_minus_a_pp": -0.16,
+        "ci95_lo_pp": -1.4,
+        "ci95_hi_pp": 1.1,
+        "p_value_two_sided": 0.8466,
+        "significant_at_0.05": false
+      },
+      "fleurs_spk": {
+        "n_clusters": 346,
+        "wer_a_pct": 23.93,
+        "wer_b_pct": 23.39,
+        "diff_b_minus_a_pp": -0.54,
+        "ci95_lo_pp": -0.91,
+        "ci95_hi_pp": -0.18,
+        "p_value_two_sided": 0.005,
+        "significant_at_0.05": true
+      },
+      "cv17_spk": {
+        "n_clusters": 300,
+        "wer_a_pct": 29.15,
+        "wer_b_pct": 28.79,
+        "diff_b_minus_a_pp": -0.36,
+        "ci95_lo_pp": -1.77,
+        "ci95_hi_pp": 1.05,
+        "p_value_two_sided": 0.6354,
+        "significant_at_0.05": false
+      }
+    },
+    "v6_muon_qat_vs_v6_adamw_ctrl": {
+      "fleurs_clean": {
+        "n_clusters": 346,
+        "wer_a_pct": 19.03,
+        "wer_b_pct": 18.54,
+        "diff_b_minus_a_pp": -0.49,
+        "ci95_lo_pp": -0.8,
+        "ci95_hi_pp": -0.17,
+        "p_value_two_sided": 0.0018,
+        "significant_at_0.05": true
+      },
+      "cv17_clean": {
+        "n_clusters": 300,
+        "wer_a_pct": 22.7,
+        "wer_b_pct": 22.33,
+        "diff_b_minus_a_pp": -0.36,
+        "ci95_lo_pp": -1.53,
+        "ci95_hi_pp": 0.83,
+        "p_value_two_sided": 0.5786,
+        "significant_at_0.05": false
+      },
+      "fleurs_spk": {
+        "n_clusters": 346,
+        "wer_a_pct": 24.0,
+        "wer_b_pct": 23.39,
+        "diff_b_minus_a_pp": -0.61,
+        "ci95_lo_pp": -0.98,
+        "ci95_hi_pp": -0.25,
+        "p_value_two_sided": 0.002,
+        "significant_at_0.05": true
+      },
+      "cv17_spk": {
+        "n_clusters": 300,
+        "wer_a_pct": 29.15,
+        "wer_b_pct": 28.79,
+        "diff_b_minus_a_pp": -0.36,
+        "ci95_lo_pp": -1.64,
+        "ci95_hi_pp": 0.95,
+        "p_value_two_sided": 0.6,
+        "significant_at_0.05": false
+      }
+    }
+  }
+}

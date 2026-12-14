@@ -60,7 +60,7 @@ model-index:
 - **Full training code, benchmarks & replication guide:** [github.com/marcelolx/whistle-ptbr](https://github.com/marcelolx/whistle-ptbr)
 
 Trained exclusively on **~622 hours of commercial-safe, permissively licensed Portuguese speech** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT) with SpecAugment, simulated room reverb, speaker/mic EQ, colored ambient noise, CPU-RAM EMA, linear Model Soup (`v5_soup`), and **Hybrid Muon CQ W4A8 QAT (`v6_muon_qat`)**, it:
-- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set (346 unique sentences) — improving **`-0.47 pp`** over `v5_soup` (`19.01%`, paired cluster-bootstrap `p = 0.0044`) and **`-0.49 pp`** over a matched 2,800-step **AdamW+EMA continuation control** (`19.03%`, 95% CI `[-0.80, -0.17]`, **`p = 0.0018`**) at identical `28.10 MiB` size.
+- Achieves **`18.54% WER`** (`7.79% CER`) on the full 909-clip `FLEURS pt_br` test set (346 unique sentences) — improving **`-0.47 pp`** over `v5_soup` (`19.01%`, paired cluster-bootstrap `p = 0.0044`) and **`-0.49 pp`** over a 2,800-step **AdamW+EMA continuation control** (matched data, schedule, EMA, and selection; single untuned `lr=3.5e-5`, `betas=(0.9, 0.98)` vs `(0.9, 0.95)`; `19.03%`, 95% CI `[-0.80, -0.17]`, **`p = 0.0018`**) at identical `28.10 MiB` size.
 - Improves across both clean and speaker-playback benchmarks (`23.26%` full 2,418-clip 4-bench mean vs `23.65%` `v5_soup` and `23.72%` AdamW+EMA control; CV17 Clean `22.33%`, within 300-clip noise) while being **4.9× smaller than `faster-whisper-base` (`138.5 MiB`)** and running at **~20–28× real-time on CPU**.
 
 ## Benchmarks (CPU, Greedy Decoding)
