@@ -3,6 +3,8 @@ Suggested Title for cactus-compute/cactus:
 Hybrid Muon QAT for Whistle: -0.49 pp vs matched AdamW+EMA control (p=0.0018); full-epoch continuation reaches 17.33% FLEURS pt-BR WER
 -->
 
+> **Note:** Both the experiments/code and this write-up were developed with the assistance of LLMs. While we ran independent checks across the numbers and code, mistakes are still possible — all scripts, weights, and raw per-utterance bootstrap JSONs are linked below for verification.
+
 While training our open-source Brazilian Portuguese Whistle model ([`marcelolx/whistle-ptbr`](https://huggingface.co/marcelolx/whistle-ptbr), context in [#172](https://github.com/cactus-compute/cactus/issues/172)), we tested **Hybrid Muon** (Jordan et al., 2024 — 5-step Newton-Schulz orthogonalized updates on Whistle's 30.4M hidden 2D/3D kernels + decoupled AdamW on embeddings, Engram tables, norms, and biases) inside full CQ W4A8 QAT.
 
 Because this is purely a **training-side optimizer change**, it exports to the exact same `28.10 MiB` `.cact` binary format with **zero runtime, kernel, or latency overhead**.

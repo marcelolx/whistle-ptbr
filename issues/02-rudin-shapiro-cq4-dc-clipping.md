@@ -3,6 +3,8 @@ Suggested Title for cactus-compute/cactus:
 CQ4 quantization note: plain Sylvester H_128 DC-clipping failure mode & single-stage Rudin-Shapiro pre-WHT sign flip
 -->
 
+> **Note:** Both the experiments/code and this write-up were developed with the assistance of LLMs. While we ran independent checks across the math, code, and runs, mistakes are still possible — all reproduction scripts and raw result JSONs are linked below for verification.
+
 While running controlled quantization experiments alongside our Whistle PT-BR work ([#172](https://github.com/cactus-compute/cactus/issues/172), full write-up at [`marcelolx.github.io/math-for-llms`](https://marcelolx.github.io/math-for-llms/)), we observed a sharp, reproducible failure mode of **plain Sylvester Walsh-Hadamard $H_{128}$** in CQ4 scalar quantization — along with a deterministic **pre-WHT Rudin-Shapiro sign flip** that eliminates ~90% of the perplexity spike with zero extra multiplications (128 sign flips before the existing 128-point WHT).
 
 ---
