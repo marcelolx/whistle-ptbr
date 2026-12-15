@@ -20,7 +20,7 @@ Starting from our published `v5_soup` AdamW checkpoint (`val_loss = 0.3669`), we
 - Both EMA checkpoints retain $0.998^{560} \approx 32.6\%$ `v5_soup` weight plus $67.4\%$ of their respective 2,800-step trajectories.
 - The AdamW control used `betas = (0.9, 0.98)` (vs `(0.9, 0.95)` in HybridMuon's AdamW subgroup) and a single untuned LR (`3.5e-5`), while `lr_muon = 1.2e-3` was chosen a priori as a conservative fine-tune step size (not tuned on FLEURS test).
 - Single training seed per arm (bootstrap CIs capture test-set variance, not training-seed variance).
-- `v6_muon_qat` was produced by an equivalent original training script with identical data/schedule/EMA/grouping; [`whistle_control_train.py --opt muon`](https://github.com/marcelolx/math-for-llms/blob/main/src/math_for_llms/whistle_control_train.py) provides the unified reproducible recipe.
+- `v6_muon_qat` was produced by an equivalent original training script with identical data/schedule/EMA/grouping; [`whistle_control_train.py --opt muon`](https://github.com/marcelolx/math-for-llms/blob/v2.0/src/math_for_llms/whistle_control_train.py) provides the unified reproducible recipe.
 
 ### 2. Full 622-Hour Epoch Continuation (`v7`)
 
@@ -57,6 +57,6 @@ Evaluated on CPU with identical `cactus.transcribe()` settings (WER is determini
 
 Our PyTorch reference is ~40 lines of Muon logic (5-step Newton-Schulz with `max(1, m/n)**0.5` scaling over the last two dimensions of 2D/3D hidden kernels — which naturally orthogonalizes 3D layer-stacked `nn.scan` kernels per-layer slice — while keeping embeddings/Engram/1D on AdamW). For Cactus's JAX/Flax pipeline, `optax.contrib.muon` (version-dependent) with the same 2D/3D parameter grouping could be tested directly with zero `.cact` or inference changes.
 
-- PyTorch reference & trainers: [`whistle-ptbr/src/whistle_ptbr/muon.py`](https://github.com/marcelolx/whistle-ptbr/blob/main/src/whistle_ptbr/muon.py), [`train_muon.py`](https://github.com/marcelolx/whistle-ptbr/blob/main/src/whistle_ptbr/train_muon.py) (`v7`), [`whistle_control_train.py`](https://github.com/marcelolx/math-for-llms/blob/main/src/math_for_llms/whistle_control_train.py) (`v6` control)
-- Full study, editorial plots & per-utterance bootstrap JSONs: [`marcelolx.github.io/math-for-llms`](https://marcelolx.github.io/math-for-llms/) | [`github.com/marcelolx/math-for-llms`](https://github.com/marcelolx/math-for-llms)
-- Published `v7` weights (`28.10 MiB`): [`huggingface.co/marcelolx/whistle-ptbr`](https://huggingface.co/marcelolx/whistle-ptbr)
+- PyTorch reference & trainers: [`whistle-ptbr/src/whistle_ptbr/muon.py`](https://github.com/marcelolx/whistle-ptbr/blob/v7.0/src/whistle_ptbr/muon.py), [`train_muon.py`](https://github.com/marcelolx/whistle-ptbr/blob/v7.0/src/whistle_ptbr/train_muon.py) (`v7`), [`whistle_control_train.py`](https://github.com/marcelolx/math-for-llms/blob/v2.0/src/math_for_llms/whistle_control_train.py) (`v6` control)
+- Full study, editorial plots & per-utterance bootstrap JSONs: [`marcelolx.github.io/math-for-llms`](https://marcelolx.github.io/math-for-llms/) | [`github.com/marcelolx/math-for-llms` (`v2.0`)](https://github.com/marcelolx/math-for-llms/tree/v2.0)
+- Published `v7` weights (`28.10 MiB`): [`huggingface.co/marcelolx/whistle-ptbr` (`v7.0`)](https://huggingface.co/marcelolx/whistle-ptbr/tree/v7.0)
