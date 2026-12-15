@@ -3,7 +3,8 @@ Suggested Title for cactus-compute/cactus:
 CQ4 quantization note: plain Sylvester H_128 DC-clipping failure mode & single-stage Rudin-Shapiro pre-WHT sign flip
 -->
 
-> **Note:** Both the experiments/code and this write-up were developed with the assistance of LLMs. While we ran independent checks across the math, code, and runs, mistakes are still possible — all reproduction scripts and raw result JSONs are linked below for verification.
+> [!NOTE]
+> Both the experiments/code and this write-up were developed with the assistance of LLMs. While we ran independent checks across the math, code, and runs, mistakes are still possible — all reproduction scripts and raw result JSONs are linked below for verification.
 
 While running controlled quantization experiments alongside our Whistle PT-BR work ([#172](https://github.com/cactus-compute/cactus/issues/172), full write-up at [`marcelolx.github.io/math-for-llms`](https://marcelolx.github.io/math-for-llms/)), we observed a sharp, reproducible failure mode of **plain Sylvester Walsh-Hadamard $H_{128}$** in CQ4 scalar quantization — along with a deterministic **pre-WHT Rudin-Shapiro sign flip** that eliminates ~90% of the perplexity spike with zero extra multiplications (128 sign flips before the existing 128-point WHT).
 
@@ -36,11 +37,15 @@ The AdamW-trained twin (`20_compact_had_adamw`, 1 seed, `FP32 = 71.45`) exhibits
 
 ### 3. Why Rudin-Shapiro Pre-WHT Sign Flips Over Random $\pm 1$ Signs?
 
-Applying a $\pm 1$ sign diagonal before $H_{128}$ sits in the established randomized-Hadamard family (**QuIP#**, Tseng et al. 2024; **QuaRot**, Ashkboos et al. 2024; **SpinQuant**, Liu et al. 2024). Using the deterministic **Rudin-Shapiro** sequence $s_k = (-1)^{\mathrm{popcount}(k \,\&\, (k \gg 1))}$ gives one clean guarantee at $n = 128$:
+Applying a $\pm 1$ sign diagonal before $H_{128}$ sits in the established randomized-Hadamard family (**QuIP#**, Tseng et al. 2024; **QuaRot**, Ashkboos et al. 2024; **SpinQuant**, Liu et al. 2024). Using the deterministic **Rudin-Shapiro** sequence `s_k = (-1)^popcount(k & (k >> 1))` gives one clean guarantee at $n = 128$:
 
 - For random $\pm 1$ sign draws at $n = 128$, the maximum Walsh coefficient of the unit DC vector still exceeds Lloyd-Max's `0.2415` ceiling **more than half (~56–58%) of the time**.
 - Because the Rudin-Shapiro sequence is a quadratic Boolean function with a plateaued Walsh spectrum, applying the sign flip **before** the normalized WHT **deterministically guarantees**:
-  $$\max_j \left|(\mathbf{1}^\top D_{\mathrm{RS}} H_{128})_j\right| = \max_j \left|(H_{128} D_{\mathrm{RS}} \mathbf{1})_j\right| = \frac{1}{8} = \mathbf{0.125} < 0.2415$$
+
+  ```math
+  \max_j \left|(\mathbf{1}^\top D_{\mathrm{RS}} H_{128})_j\right| = \max_j \left|(H_{128} D_{\mathrm{RS}} \mathbf{1})_j\right| = \frac{1}{8} = \mathbf{0.125} < 0.2415
+  ```
+
   (for unit vector $\mathbf{1}/\sqrt{128}$ and $H_{128}$ normalized by $1/\sqrt{128}$).
 
 **Important sign-side convention (sign flip MUST happen BEFORE the WHT, not after):**
