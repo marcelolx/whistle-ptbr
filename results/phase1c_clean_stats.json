@@ -1,0 +1,30 @@
+{
+  "total_input": 272839,
+  "kept_gold_non_yodas": 49113,
+  "kept_yodas_orig": 218496,
+  "repaired_by_teacher": 1664,
+  "dropped_dup_path": 2522,
+  "dropped_teacher_toxic": 1044,
+  "drop_reasons": {
+    "toxic_high_ce_mismatch": 1003,
+    "teacher_halluc_on_high_ce": 40,
+    "dup_path_conflict": 2435,
+    "dup_path_exact": 87,
+    "no_speech_or_empty": 1
+  },
+  "hallucinations_blocked": 109,
+  "total_output": 269273,
+  "ce_threshold": 1.15,
+  "max_teacher_clips": 12000,
+  "teacher_targets_checked": 11348,
+  "stage1_vs_stage2_ce_median_abs_diff": 0.0087,
+  "dedupe_diagnostics": {
+    "yodas_dup_exact_groups": 87,
+    "yodas_dup_conflict_groups": 2435,
+    "yodas_dup_dropped_exact": 87,
+    "yodas_dup_dropped_conflict": 2435,
+    "conflict_winner_median_ce": 0.3182,
+    "conflict_loser_median_ce": 3.0854,
+    "stage1_recall_on_conflict_losers_at_ce_threshold": 1.0
+  }
+}

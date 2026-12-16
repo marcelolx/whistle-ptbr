@@ -36,9 +36,9 @@ model-index:
       split: test
     metrics:
     - type: wer
-      value: 17.33
+      value: 16.26
     - type: cer
-      value: 7.36
+      value: 6.99
   - task:
       type: automatic-speech-recognition
     dataset:
@@ -48,9 +48,9 @@ model-index:
       split: test
     metrics:
     - type: wer
-      value: 22.02
+      value: 20.67
     - type: cer
-      value: 8.27
+      value: 7.70
 ---
 
 # Whistle PT-BR (`whistle-ptbr.cact`)
@@ -59,15 +59,15 @@ model-index:
 
 - **Full training code, benchmarks & replication guide:** [github.com/marcelolx/whistle-ptbr](https://github.com/marcelolx/whistle-ptbr)
 
-Trained exclusively on **~622 hours of commercial-safe, permissively licensed Portuguese speech** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT) with SpecAugment, simulated room reverb, speaker/mic EQ, colored ambient noise, CPU-RAM EMA, linear Model Soup (`v5_soup`), and **Full-Epoch Hybrid Muon CQ W4A8 QAT (`v7_muon_full`)**, it:
-- Achieves **`17.33% WER`** (`7.36% CER`) on the full 909-clip `FLEURS pt_br` test set (346 unique sentences) — improving **`-1.68 pp`** over `v5_soup` (`19.01%`, paired cluster-bootstrap 95% CI `[-2.12, -1.25]`, **`p < 0.0001`**) and **`-1.21 pp`** over `v6_muon_qat` (`18.54%`, **`p < 0.0001`**) at identical `28.10 MiB` size.
-- Improves across clean and speaker-playback benchmarks (**`22.63%`** full 2,418-clip 4-bench mean vs `23.65%` `v5_soup` and `23.26%` `v6_muon_qat`; `22.02%` CV17 Clean; `22.04%` FLEURS Speaker-Sim, `-1.89 pp` vs `v5_soup`, **`p < 0.0001`**) while being **4.9× smaller than `faster-whisper-base` (`138.5 MiB`)** and running at **~20–25× real-time on CPU**.
+Trained exclusively on **~622 hours of commercial-safe, permissively licensed Portuguese speech** (CC-BY 3.0 / CC-BY 4.0 / CC0 1.0 / MIT) with SpecAugment, simulated room reverb, speaker/mic EQ, colored ambient noise, CPU-RAM EMA, Hybrid Muon CQ W4A8 QAT, training-only **Auxiliary CTC encoder alignment**, and **Two-Stage Loss-Guided Corpus Denoising + `large-v3-turbo` Seq-KD Repair (`v10_clean_ctc_muon`)**, it:
+- Achieves **`16.26% WER`** (`6.99% CER`) on the full 909-clip `FLEURS pt_br` test set (346 unique sentences) — improving **`-1.07 pp`** over `v7_muon_full` (`17.33%`, paired cluster-bootstrap 95% CI `[-1.41, -0.73]`, **`p < 0.0001`**) and **`-2.75 pp`** over `v5_soup` (`19.01%`) at identical `28.10 MiB` size.
+- Improves significantly over `v7` across **all four** evaluated benchmarks (**`21.37%`** full 2,418-clip 4-bench mean vs `22.63%` `v7` and `23.65%` `v5_soup`; **`20.67%`** CV17 Clean `p = 0.0446`; **`20.92%`** FLEURS Speaker-Sim `p < 0.0001`; **`27.64%`** CV17 Speaker-Sim `p = 0.0422`) while being **4.9× smaller than `faster-whisper-base` (`138.5 MiB`)** and running at **~22–27× real-time on CPU**.
 
 ## Benchmarks (CPU, Greedy Decoding)
 
 ### Subset Head-to-Head vs. Whisper Baselines (150 Clean / 100 Speaker-Sim Clips per Dataset)
 
-*Subset protocol used to compare `v5_soup` against Whisper CPU baselines; see the Full 2,418-Clip Unified table below for the current `v7_muon_full` release.*
+*Subset protocol used to compare `v5_soup` against Whisper CPU baselines; see the Full 2,418-Clip Unified table below for the current `v10_clean_ctc_muon` release.*
 
 | Model | Size (MiB) | Clean FLEURS (150) WER % | Clean CV17 (150) WER % | Speaker-Sim FLEURS (100) WER % | Speaker-Sim CV17 (100) WER % | **Subset 4-Mean WER %** | CV17 p50 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -76,13 +76,13 @@ Trained exclusively on **~622 hours of commercial-safe, permissively licensed Po
 | `faster-whisper-base` (int8 CPU) | 138.49 | **16.65** | 30.37 | **22.50** | 35.73 | 26.31 | 674.8 ms |
 | `whistle-ptbr` (`v5_soup`, prior release) | 28.10 | 18.90 | 22.46 | 24.42 | 25.65 | 22.86 | 152.1 ms |
 
-### Full Held-Out Test Sets — Unified Native Cactus CPU Eval (All 2,418 Clips, Current `v7_muon_full` Release)
+### Full Held-Out Test Sets — Unified Native Cactus CPU Eval (All 2,418 Clips, Current `v10_clean_ctc_muon` Release)
 
-- **FLEURS `pt_br` Clean (all 909 clips / 346 unique sentences):** **17.33% WER** (vs `19.01%` `v5_soup`, `19.03%` 2.8k AdamW+EMA control, `18.54%` `v6_muon_qat`; **`-1.68 pp` vs `v5_soup`, 95% CI `[-2.12, -1.25]`, `p < 0.0001`**), **7.36% CER**, **0.0494 RTF** (`p50 = 578.4 ms`).
-- **Common Voice 17 `pt` Clean (all 300 clips):** **22.02% WER** (vs `22.49%` `v5_soup`, `22.33%` `v6_muon_qat`; `-0.47 pp`, within 300-clip noise), **8.27% CER**.
-- **FLEURS `pt_br` Speaker-Sim (all 909 clips):** **22.04% WER** (vs `23.93%` `v5_soup`, `23.39%` `v6_muon_qat`; **`-1.89 pp` vs `v5_soup`, 95% CI `[-2.34, -1.45]`, `p < 0.0001`**), **9.64% CER**.
-- **Common Voice 17 `pt` Speaker-Sim (all 300 clips):** **29.15% WER** (vs `29.15%` `v5_soup`, `28.79%` `v6_muon_qat`; within noise), **11.80% CER**.
-- **Full 4-Benchmark Mean (2,418 clips across 2 independent test sets × 2 acoustic conditions):** **22.63% WER** (vs `23.65%` `v5_soup`, `23.72%` AdamW+EMA control, and `23.26%` `v6_muon_qat`).
+- **FLEURS `pt_br` Clean (all 909 clips / 346 unique sentences):** **16.26% WER** (vs `19.01%` `v5_soup`, `17.33%` `v7_muon_full`, `17.08%` `v9_wer_grpo`; **`-1.07 pp` vs `v7`, 95% CI `[-1.41, -0.73]`, `p < 0.0001`**), **6.99% CER**, **0.0452 RTF** (`p50 = 527.2 ms`).
+- **Common Voice 17 `pt` Clean (all 300 clips):** **20.67% WER** (vs `22.49%` `v5_soup`, `22.02%` `v7_muon_full`; **`-1.35 pp` vs `v7`, 95% CI `[-2.65, -0.05]`, `p = 0.0446`**), **7.70% CER**, **0.0367 RTF** (`p50 = 167.1 ms`).
+- **FLEURS `pt_br` Speaker-Sim (all 909 clips):** **20.92% WER** (vs `23.93%` `v5_soup`, `22.04%` `v7_muon_full`; **`-1.13 pp` vs `v7`, 95% CI `[-1.49, -0.78]`, `p < 0.0001`**), **9.27% CER**.
+- **Common Voice 17 `pt` Speaker-Sim (all 300 clips):** **27.64% WER** (vs `29.15%` `v5_soup`, `29.15%` `v7_muon_full`; **`-1.51 pp` vs `v7`, 95% CI `[-2.91, -0.05]`, `p = 0.0422`**), **11.28% CER**.
+- **Full 4-Benchmark Mean (2,418 clips across 2 test sets × 2 acoustic conditions):** **21.37% WER** (vs `23.65%` `v5_soup`, `22.63%` `v7_muon_full`, `22.03%` `v9_wer_grpo`). *(Note: `v10` combines an extra full clean epoch + Auxiliary CTC + corpus denoising/teacher repair; speaker-sim sets share reference sentences with the clean sets.)*
 
 ## Quick Usage
 
@@ -99,8 +99,8 @@ result = cactus.transcribe("audio.wav", weights=weights, language="pt")
 print(result["text"])
 ```
 
-- **File:** `whistle-ptbr.cact` (`29,468,063` bytes — **v7 Full-Epoch Hybrid Muon QAT**)
-- **SHA-256:** `7E91BF8F2AE41F6317723851F249704F6F5A127D93FBEFACAEC40D8947095978`
+- **File:** `whistle-ptbr.cact` (`29,468,063` bytes — **v10 Denoised + Auxiliary CTC + Hybrid Muon QAT**) *(previous versions available via git tags `v5.0`, `v6.0`, `v7.0`)*
+- **SHA-256:** `CDEB6B00A76A10BE3097DF9C241C5FC6F1BA17FE2C231A2240FE3F2373B23389`
 
 ## Training Summary
 
@@ -112,7 +112,9 @@ print(result["text"])
   - **Stage 4 (`v5`, 588h, 1 epoch):** Added +200h fresh `YODAS-Granary ast/` (460h total) + unsmoothed (`0.0`) balanced cooldown (`18.34%` FLEURS / `24.42%` speaker-sim FLEURS).
   - **Stage 5 (`v5_soup`):** `0.35 × v4 + 0.65 × v5` linear Model Soup (`19.01%` full 909-clip FLEURS, `22.49%` full 300-clip CV17, `23.65%` full 2,418-clip 4-bench mean).
   - **Stage 6 (`v6_muon_qat`):** 2,800 steps of **Hybrid Muon CQ W4A8 QAT** (5-step Newton-Schulz orthogonalized updates on all 30.4M hidden 2D/3D kernels + AdamW on embeddings/Engram/1D + CPU EMA `0.998/5`), cutting validation loss `0.3669 → 0.3534` (**3.4× larger drop** than a matched-protocol 2,800-step AdamW+EMA control at `0.3629`) and significantly improving FLEURS Clean (`18.54%`, `p = 0.0018`) and FLEURS Speaker-Sim (`23.39%`, `p = 0.0020`).
-  - **Stage 7 (`v7_muon_full`, current release):** 1 full 622h epoch (`8,527` steps, `lr_muon=9e-4`, `ema=0.9988/5` → ~87.1% new full-epoch Muon trajectory) of **Hybrid Muon CQ W4A8 QAT** from `v6_muon_qat`, cutting validation loss `0.3534 → 0.3315` (after a `+0.0004` tick during LR re-warmup at step 850) and pushing FLEURS Clean down to **`17.33%`** (`-1.68 pp` vs `v5_soup`, **`p < 1e-4`**), FLEURS Speaker-Sim to **`22.04%`** (`-1.89 pp`, **`p < 1e-4`**), CV17 Clean to **`22.02%`**, and full 4-bench mean to **`22.63%`**. See [github.com/marcelolx/math-for-llms](https://github.com/marcelolx/math-for-llms).
+  - **Stage 7 (`v7_muon_full`):** 1 full 622h epoch (`8,527` steps) of Hybrid Muon CQ W4A8 QAT (`17.33%` FLEURS, `22.02%` CV17, `22.63%` 4-bench mean).
+  - **Stage 8–9 (`v8_ctc_muon` → `v9_wer_grpo`):** 3,500 steps of training-only **Auxiliary CTC** encoder alignment (`ctc_head` discarded on export) + 400 steps of **Dr.GRPO WER-RL** (`17.08%` FLEURS, `21.08%` CV17, `22.03%` 4-bench mean).
+  - **Stage 10 (`v10_clean_ctc_muon`, current release):** Two-stage loss-guided corpus denoising (`score_and_clean_corpus.py`) removed `2,435` conflicting duplicate-path YODAS WAV collisions + `87` exact duplicates + `1,044` toxic high-CE clips and repaired `1,664` noisy YODAS clips via student-CE-verified `faster-whisper large-v3-turbo` Seq-KD (keeping all `49,113` gold human clips untouched → `269,273` clean clips). One full clean epoch (`8,415` steps) of warm-started Auxiliary CTC + Hybrid Muon QAT pushed FLEURS Clean to **`16.26%`** (`6.99%` CER, **`p < 1e-4`** vs `v7`), CV17 Clean to **`20.67%`** (`p = 0.0446`), FLEURS Spk-Sim to **`20.92%`** (`p < 1e-4`), CV17 Spk-Sim to **`27.64%`** (`p = 0.0422`), and 4-bench mean to **`21.37%`**.
 - **Hardware:** Single NVIDIA GeForce GTX 1650 (4 GB VRAM).
 - **Scope note:** Dedicated Brazilian Portuguese fine-tune; original 7 European languages (`en, de, fr, es, it, nl, pl`) were not retained by design.
 
